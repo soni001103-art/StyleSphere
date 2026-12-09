@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Login | StyleSphere</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: #f7f1ea;
+            font-family: Arial, sans-serif;
+            color: #3a2924;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .login-container {
+            width: 900px;
+            max-width: 92%;
+            min-height: 540px;
+            background: #fffaf5;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(70, 45, 35, 0.15);
+        }
+
+        .left-panel {
+            background: #3a2924;
+            color: #fffaf5;
+            padding: 60px 50px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .logo {
+            font-family: Georgia, serif;
+            font-size: 34px;
+            letter-spacing: 1px;
+            margin-bottom: 55px;
+        }
+
+        .left-panel h1 {
+            font-family: Georgia, serif;
+            font-size: 44px;
+            font-weight: normal;
+            margin: 0 0 18px;
+        }
+
+        .left-panel p {
+            color: #d8c8be;
+            line-height: 1.7;
+            max-width: 330px;
+            font-size: 15px;
+        }
+
+        .right-panel {
+            padding: 65px 55px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .section-label {
+            font-size: 11px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: #8b6b5c;
+            margin-bottom: 10px;
+        }
+
+        .right-panel h2 {
+            font-family: Georgia, serif;
+            font-size: 32px;
+            font-weight: normal;
+            margin: 0 0 35px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            font-size: 13px;
+            margin-bottom: 8px;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px 15px;
+            border: 1px solid #d8c8be;
+            border-radius: 10px;
+            background: #fffdfb;
+            color: #3a2924;
+            outline: none;
+        }
+
+        input:focus {
+            border-color: #8b6b5c;
+        }
+
+        .login-btn {
+            width: 100%;
+            margin-top: 10px;
+            padding: 15px;
+            border: none;
+            border-radius: 10px;
+            background: #3a2924;
+            color: white;
+            font-size: 13px;
+            letter-spacing: 1px;
+            cursor: pointer;
+        }
+
+        .login-btn:hover {
+            background: #533b32;
+        }
+
+        .error-message {
+            color: #8a3f3f;
+            font-size: 13px;
+            margin-bottom: 15px;
+        }
+
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 22px;
+            color: #76584b;
+            text-decoration: none;
+            font-size: 13px;
+        }
+
+        @media (max-width: 700px) {
+            .login-container {
+                grid-template-columns: 1fr;
+            }
+
+            .left-panel {
+                padding: 40px;
+            }
+
+            .logo {
+                margin-bottom: 25px;
+            }
+
+            .right-panel {
+                padding: 45px 35px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="login-container">
+
+    <div class="left-panel">
+        <div class="logo">StyleSphere</div>
+
+        <h1>Admin<br>Workspace</h1>
+
+        <p>
+            Manage products, collections, trending styles
+            and platform analytics from one place.
+        </p>
+    </div>
+
+    <div class="right-panel">
+
+        <div class="section-label">StyleSphere Administration</div>
+
+        <h2>Admin Login</h2>
+
+        {% if error %}
+            <div class="error-message">
+                {{ error }}
+            </div>
+        {% endif %}
+
+        <form method="POST">
+
+            <div class="form-group">
+                <label for="email">Email</label>
+
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    placeholder="Enter admin email"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password</label>
+
+                <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    placeholder="Enter password"
+                    required
+                >
+            </div>
+
+            <button type="submit" class="login-btn">
+                LOGIN TO ADMIN
+            </button>
+
+        </form>
+
+        <a href="/" class="back-link">
+            ← Back to StyleSphere
+        </a>
+
+    </div>
+
+</div>
+
+</body>
+</html>

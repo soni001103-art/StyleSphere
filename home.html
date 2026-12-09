@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>StyleSphere | Discover Your Style</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+
+<!-- =====================================================
+     INTRO — 3 SECOND OPENING
+===================================================== -->
+
+<div class="intro-screen" id="introScreen">
+
+    <div class="intro-image intro-image-1">
+        <img src="{{ url_for('static', filename='images/photo1.jpg') }}" alt="">
+    </div>
+
+    <div class="intro-image intro-image-2">
+        <img src="{{ url_for('static', filename='images/photo2.jpg') }}" alt="">
+    </div>
+
+    <div class="intro-image intro-image-3">
+        <img src="{{ url_for('static', filename='images/photo3.jpg') }}" alt="">
+    </div>
+
+    <div class="intro-image intro-image-4">
+        <img src="{{ url_for('static', filename='images/photo4.jpg') }}" alt="">
+    </div>
+
+    <div class="intro-brand">
+        <p>WELCOME TO</p>
+        <h1>StyleSphere</h1>
+        <span>YOUR STYLE. YOUR STATEMENT.</span>
+    </div>
+
+</div>
+
+
+
+<!-- =====================================================
+     NAVIGATION
+===================================================== -->
+
+<header class="navbar">
+
+    <a href="/" class="logo">
+        StyleSphere
+    </a>
+
+    <nav>
+
+        <a href="#style-edit">
+            Discover
+        </a>
+
+        <a href="#trending">
+            Trending
+        </a>
+
+        <a href="#festive">
+            Festive Edit
+        </a>
+
+        <a href="#occasion">
+            Occasions
+        </a>
+
+    </nav>
+
+    <a href="{{ url_for('login') }}" class="nav-button">
+        GET STARTED
+    </a>
+
+</header>
+
+
+
+<!-- =====================================================
+     HERO
+===================================================== -->
+
+<section class="hero" id="hero">
+
+    <div class="hero-content">
+
+        <p class="small-label">
+            DISCOVER YOUR STYLE
+        </p>
+
+        <h1>
+            Style that<br>
+            feels like you.
+        </h1>
+
+        <p class="hero-description">
+            Explore fashion across moods, occasions and trends.
+            Discover pieces that match your personality,
+            your lifestyle and your budget.
+        </p>
+
+        <a href="#style-edit" class="main-button">
+            EXPLORE STYLE
+            <span>↓</span>
+        </a>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     STYLE EDIT
+===================================================== -->
+
+<section class="style-edit" id="style-edit">
+
+    <div class="style-edit-heading">
+
+        <p>
+            THE STYLE EDIT
+        </p>
+
+        <h2>
+            Find your<br>
+            fashion language.
+        </h2>
+
+        <span>
+            Four moods. Endless ways to express yourself.
+        </span>
+
+    </div>
+
+
+
+    <!-- LOOK 01 -->
+
+    <div class="style-row">
+
+        <div class="style-photo">
+
+            <img
+                src="{{ url_for('static', filename='images/Home1.jpg') }}"
+                alt="Men's luxury outfit">
+
+        </div>
+
+        <div class="style-text">
+
+            <p>
+                01 — MEN
+            </p>
+
+            <h3>
+                Luxury<br>
+                Style
+            </h3>
+
+            <span>
+                Clean silhouettes, confident layers and
+                effortless sophistication for a statement
+                that never feels overdone.
+            </span>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- LOOK 02 -->
+
+    <div class="style-row reverse">
+
+        <div class="style-photo">
+
+            <img
+                src="{{ url_for('static', filename='images/Home2.jpg') }}"
+                alt="Modern ethnic outfit">
+
+        </div>
+
+        <div class="style-text">
+
+            <p>
+                02 — ETHNIC
+            </p>
+
+            <h3>
+                Modern<br>
+                Ethnic
+            </h3>
+
+            <span>
+                Traditional details with a contemporary
+                attitude. Discover styles made for
+                celebrations, festivals and everyday elegance.
+            </span>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- LOOK 03 -->
+
+    <div class="style-row">
+
+        <div class="style-photo">
+
+            <img
+                src="{{ url_for('static', filename='images/Home3.jpg') }}"
+                alt="Casual outfit">
+
+        </div>
+
+        <div class="style-text">
+
+            <p>
+                03 — EVERYDAY
+            </p>
+
+            <h3>
+                Casual<br>
+                Ease
+            </h3>
+
+            <span>
+                Easy pieces, relaxed fits and effortless
+                combinations designed for your everyday
+                college, coffee and city moments.
+            </span>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- LOOK 04 -->
+
+    <div class="style-row reverse">
+
+        <div class="style-photo">
+
+            <img
+                src="{{ url_for('static', filename='images/Home4.jpg') }}"
+                alt="Flowing dress">
+
+        </div>
+
+        <div class="style-text">
+
+            <p>
+                04 — FEMININE
+            </p>
+
+            <h3>
+                The<br>
+                Flow Edit
+            </h3>
+
+            <span>
+                Soft movement, elegant silhouettes and
+                effortless femininity for moments when
+                you want your outfit to speak first.
+            </span>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     TRENDING
+===================================================== -->
+
+<section class="section" id="trending">
+
+    <div class="section-title">
+
+        <p>
+            WHAT'S IN NOW
+        </p>
+
+        <h2>
+            Trending
+        </h2>
+
+        <span>
+            The pieces everyone is looking at right now.
+        </span>
+
+    </div>
+
+
+    <div class="outfit-grid">
+
+
+        <div class="outfit-card">
+
+            <img
+                src="{{ url_for('static', filename='images/trend1.jpg') }}"
+                alt="Trending fashion">
+
+            <div class="outfit-info">
+
+                <h3>
+                    Statement Edit
+                </h3>
+
+                <p>
+                    Pieces designed to stand out.
+                </p>
+
+            </div>
+
+        </div>
+
+
+
+        <div class="outfit-card">
+
+            <img
+                src="{{ url_for('static', filename='images/trend2.jpg') }}"
+                alt="Trending fashion">
+
+            <div class="outfit-info">
+
+                <h3>
+                    Street Mood
+                </h3>
+
+                <p>
+                    Relaxed silhouettes with attitude.
+                </p>
+
+            </div>
+
+        </div>
+
+
+
+        <div class="outfit-card">
+
+            <img
+                src="{{ url_for('static', filename='images/trend3.jpg') }}"
+                alt="Trending fashion">
+
+            <div class="outfit-info">
+
+                <h3>
+                    Everyday Chic
+                </h3>
+
+                <p>
+                    Simple pieces, elevated styling.
+                </p>
+
+            </div>
+
+        </div>
+
+
+
+        <div class="outfit-card">
+
+            <img
+                src="{{ url_for('static', filename='images/trend4.jpg') }}"
+                alt="Trending fashion">
+
+            <div class="outfit-info">
+
+                <h3>
+                    Occasion Ready
+                </h3>
+
+                <p>
+                    Looks made for your next plan.
+                </p>
+
+            </div>
+
+        </div>
+
+
+
+        <div class="outfit-card">
+
+            <img
+                src="{{ url_for('static', filename='images/trend5.jpg') }}"
+                alt="Trending fashion">
+
+            <div class="outfit-info">
+
+                <h3>
+                    New Season
+                </h3>
+
+                <p>
+                    Fresh styles worth discovering.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     FESTIVE EDIT
+===================================================== -->
+
+<section class="section festive" id="festive">
+
+    <div class="section-title">
+
+        <p>
+            CELEBRATE IN STYLE
+        </p>
+
+        <h2>
+            Festive Edit
+        </h2>
+
+        <span>
+            Find the right look for every celebration.
+        </span>
+
+    </div>
+
+
+
+    <div class="festive-grid">
+
+
+        <div class="festive-card">
+
+            <img
+                src="{{ url_for('static', filename='images/diwali.jpg') }}"
+                alt="Diwali outfits">
+
+            <h3>
+                Diwali
+            </h3>
+
+        </div>
+
+
+
+        <div class="festive-card">
+
+            <img
+                src="{{ url_for('static', filename='images/navratri.png') }}"
+                alt="Navratri outfits">
+
+            <h3>
+                Navratri
+            </h3>
+
+        </div>
+
+
+
+        <div class="festive-card">
+
+            <img
+                src="{{ url_for('static', filename='images/wedding.jpg') }}"
+                alt="Wedding outfits">
+
+            <h3>
+                Wedding
+            </h3>
+
+        </div>
+
+
+
+        <div class="festive-card">
+
+            <img
+                src="{{ url_for('static', filename='images/festive4.png') }}"
+                alt="Festive outfits">
+
+            <h3>
+                Celebrations
+            </h3>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     OCCASIONS
+===================================================== -->
+
+<section class="section" id="occasion">
+
+    <div class="section-title">
+
+        <p>
+            DRESS FOR THE MOMENT
+        </p>
+
+        <h2>
+            Shop by Occasion
+        </h2>
+
+        <span>
+            Because every plan deserves a different outfit.
+        </span>
+
+    </div>
+
+
+    <div class="occasion-grid">
+
+        <a href="#search" class="occasion">
+            College
+        </a>
+
+        <a href="#search" class="occasion">
+            Casual
+        </a>
+
+        <a href="#search" class="occasion">
+            Party
+        </a>
+
+        <a href="#search" class="occasion">
+            Date Night
+        </a>
+
+        <a href="#search" class="occasion">
+            Wedding
+        </a>
+
+        <a href="#search" class="occasion">
+            Festival
+        </a>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     SEARCH
+===================================================== -->
+
+<section class="search-section" id="search">
+
+    <p>
+        EXPLORE FASHION
+    </p>
+
+    <h2>
+        What are you looking for?
+    </h2>
+
+    <span>
+        Search an occasion, style or trend.
+    </span>
+
+
+    <div class="search-box">
+
+        <input
+            type="text"
+            id="searchInput"
+            placeholder='Try "Diwali outfit" or "college outfit"'>
+
+        <button
+            type="button"
+            id="searchButton">
+            SEARCH
+        </button>
+
+    </div>
+
+
+    <!-- SEARCH RESULT MESSAGE -->
+
+    <div
+        class="search-message"
+        id="searchMessage">
+
+        <h3>
+            Personalized fashion discovery starts with you.
+        </h3>
+
+        <p>
+            Please Login or Sign Up to explore recommendations
+            based on your style, occasion and budget.
+        </p>
+
+        <div class="search-login-buttons">
+
+            <a href="{{ url_for('login') }}">
+                LOGIN
+            </a>
+
+            <a href="{{ url_for('auth.register') }}">
+                CREATE ACCOUNT
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     FINAL CTA
+===================================================== -->
+
+<section class="final-section">
+
+    <p>
+        YOUR STYLE JOURNEY STARTS HERE
+    </p>
+
+    <h2>
+        Find a style<br>
+        that's uniquely yours.
+    </h2>
+
+    <span>
+        Tell us what you love. We'll help you discover
+        what fits your style, occasion and budget.
+    </span>
+
+    <a href="{{ url_for('login') }}" class="main-button">
+        GET STARTED
+        <span>→</span>
+    </a>
+
+</section>
+
+
+
+<!-- =====================================================
+     JAVASCRIPT
+===================================================== -->
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+</html>

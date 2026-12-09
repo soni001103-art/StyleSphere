@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Reviews | StyleSphere</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4eee7;
+            color: #382822;
+        }
+
+        .page {
+            min-height: 100vh;
+            padding: 32px 44px 50px;
+        }
+
+        /* TOP BAR */
+
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 42px;
+        }
+
+        .logo {
+            font-family: Georgia, serif;
+            font-size: 28px;
+            letter-spacing: 1px;
+        }
+
+        .back-link {
+            text-decoration: none;
+            color: #765f55;
+            font-size: 11px;
+            letter-spacing: 1.5px;
+        }
+
+        .back-link:hover {
+            color: #382822;
+        }
+
+        /* HEADER */
+
+        .eyebrow {
+            font-size: 10px;
+            letter-spacing: 3px;
+            color: #a18477;
+            margin-bottom: 10px;
+        }
+
+        .header {
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            font-family: Georgia, serif;
+            font-size: 43px;
+            font-weight: normal;
+        }
+
+        .header p {
+            margin-top: 9px;
+            color: #806d64;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        /* SUMMARY */
+
+        .summary {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 22px;
+        }
+
+        .summary-card {
+            background: #fffaf5;
+            border: 1px solid #e4d8ce;
+            border-radius: 16px;
+            padding: 22px;
+        }
+
+        .summary-label {
+            font-size: 9px;
+            letter-spacing: 1.7px;
+            color: #967c70;
+            margin-bottom: 12px;
+        }
+
+        .summary-value {
+            font-family: Georgia, serif;
+            font-size: 31px;
+        }
+
+        /* REVIEWS */
+
+        .reviews-container {
+            background: #fffaf5;
+            border: 1px solid #e4d8ce;
+            border-radius: 16px;
+            overflow: hidden;
+        }
+
+        .reviews-header {
+            padding: 22px 25px;
+            border-bottom: 1px solid #eaded5;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .reviews-header h2 {
+            font-family: Georgia, serif;
+            font-size: 23px;
+            font-weight: normal;
+        }
+
+        .reviews-header span {
+            font-size: 10px;
+            letter-spacing: 1.5px;
+            color: #9a7f73;
+        }
+
+        .review-list {
+            padding: 0 25px;
+        }
+
+        .review {
+            padding: 25px 0;
+            border-bottom: 1px solid #eee3db;
+        }
+
+        .review:last-child {
+            border-bottom: none;
+        }
+
+        .review-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 20px;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+        }
+
+        .user-avatar {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: #dfcec2;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: Georgia, serif;
+            font-size: 17px;
+            color: #5b4036;
+        }
+
+        .user-name {
+            font-size: 14px;
+            font-weight: bold;
+            margin-bottom: 4px;
+        }
+
+        .user-email {
+            font-size: 10px;
+            color: #9a8278;
+        }
+
+        .rating {
+            color: #765044;
+            font-size: 17px;
+            letter-spacing: 2px;
+            white-space: nowrap;
+        }
+
+        .review-text {
+            margin: 17px 0 13px 55px;
+            font-family: Georgia, serif;
+            font-size: 15px;
+            line-height: 1.7;
+            color: #4d3931;
+        }
+
+        .look-key {
+            margin-left: 55px;
+            display: inline-block;
+            padding: 7px 11px;
+            border-radius: 20px;
+            background: #eee2d8;
+            color: #80695e;
+            font-size: 9px;
+            letter-spacing: .8px;
+            max-width: calc(100% - 55px);
+            word-break: break-word;
+        }
+
+        .review-id {
+            font-size: 9px;
+            color: #ae988e;
+            margin-top: 10px;
+            margin-left: 55px;
+        }
+
+        /* EMPTY */
+
+        .empty {
+            padding: 55px 25px;
+            text-align: center;
+            color: #927a70;
+        }
+
+        .empty-icon {
+            font-family: Georgia, serif;
+            font-size: 38px;
+            margin-bottom: 12px;
+        }
+
+        .empty h3 {
+            font-family: Georgia, serif;
+            font-size: 22px;
+            font-weight: normal;
+            margin-bottom: 6px;
+        }
+
+        .empty p {
+            font-size: 12px;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 800px) {
+
+            .page {
+                padding: 25px 18px;
+            }
+
+            .summary {
+                grid-template-columns: 1fr;
+            }
+
+            .header h1 {
+                font-size: 34px;
+            }
+
+            .review-top {
+                flex-direction: column;
+            }
+
+            .rating {
+                margin-left: 55px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+<div class="page">
+
+
+    <!-- TOP BAR -->
+
+    <div class="top-bar">
+
+        <div class="logo">
+            StyleSphere
+        </div>
+
+        <a href="/admin-dashboard" class="back-link">
+            ← BACK TO DASHBOARD
+        </a>
+
+    </div>
+
+
+    <!-- HEADER -->
+
+    <div class="header">
+
+        <div class="eyebrow">
+            STYLESPhERE / ADMINISTRATION
+        </div>
+
+        <h1>
+            Look Reviews
+        </h1>
+
+        <p>
+            Review feedback submitted by users for their complete outfit recommendations.
+        </p>
+
+    </div>
+
+
+    <!-- SUMMARY -->
+
+    <div class="summary">
+
+        <div class="summary-card">
+
+            <div class="summary-label">
+                TOTAL REVIEWS
+            </div>
+
+            <div class="summary-value">
+                {{ reviews|length }}
+            </div>
+
+        </div>
+
+
+        <div class="summary-card">
+
+            <div class="summary-label">
+                RATED LOOKS
+            </div>
+
+            <div class="summary-value">
+                {{ reviews|selectattr("rating")|list|length }}
+            </div>
+
+        </div>
+
+
+        <div class="summary-card">
+
+            <div class="summary-label">
+                FEEDBACK STATUS
+            </div>
+
+            <div class="summary-value">
+                ACTIVE
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- REVIEW LIST -->
+
+    <div class="reviews-container">
+
+        <div class="reviews-header">
+
+            <h2>
+                User Feedback
+            </h2>
+
+            <span>
+                COMPLETE LOOK REVIEWS
+            </span>
+
+        </div>
+
+
+        {% if reviews %}
+
+        <div class="review-list">
+
+            {% for review in reviews %}
+
+            <div class="review">
+
+                <div class="review-top">
+
+                    <div class="user-info">
+
+                        <div class="user-avatar">
+
+                            {{ review.user_name[0]|upper }}
+
+                        </div>
+
+                        <div>
+
+                            <div class="user-name">
+                                {{ review.user_name }}
+                            </div>
+
+                            <div class="user-email">
+                                {{ review.user_email }}
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="rating">
+
+                        {% if review.rating %}
+
+                            {% for i in range(1, 6) %}
+
+                                {% if i <= review.rating %}
+                                    ★
+                                {% else %}
+                                    ☆
+                                {% endif %}
+
+                            {% endfor %}
+
+                        {% else %}
+
+                            ☆☆☆☆☆
+
+                        {% endif %}
+
+                    </div>
+
+                </div>
+
+
+                {% if review.review_text %}
+
+                <div class="review-text">
+                    “{{ review.review_text }}”
+                </div>
+
+                {% endif %}
+
+
+                <div class="look-key">
+                    {{ review.look_key }}
+                </div>
+
+
+                <div class="review-id">
+                    REVIEW #{{ review.review_id }}
+                </div>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+        {% else %}
+
+        <div class="empty">
+
+            <div class="empty-icon">
+                ☆
+            </div>
+
+            <h3>
+                No reviews yet
+            </h3>
+
+            <p>
+                User feedback will appear here once reviews are submitted.
+            </p>
+
+        </div>
+
+        {% endif %}
+
+    </div>
+
+
+</div>
+
+</body>
+
+</html>

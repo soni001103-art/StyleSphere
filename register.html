@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Sign Up | StyleSphere</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="login-page">
+
+    <div class="login-container">
+
+        <!-- Left Side -->
+        <div class="login-visual">
+            <div class="login-slides">
+
+                <img src="{{ url_for('static', filename='images/login1.jpg') }}" alt="">
+                <img src="{{ url_for('static', filename='images/login2.jpg') }}" alt="">
+                <img src="{{ url_for('static', filename='images/login3.jpg') }}" alt="">
+                <img src="{{ url_for('static', filename='images/login4.jpg') }}" alt="">
+                <img src="{{ url_for('static', filename='images/login5.jpg') }}" alt="">
+
+            </div>
+        </div>
+
+        <!-- Right Side -->
+        <div class="login-form-section">
+
+            <div class="login-form">
+
+                <p class="small-label">JOIN STYLESPhERE</p>
+
+                <h1>Create Account</h1>
+
+                <p class="login-subtitle">
+                    Create your account and discover your personal style.
+                </p>
+
+                <form action="{{ url_for('auth.register') }}" method="POST">
+
+                    <div class="input-group">
+                        <label for="name">Full Name</label>
+                        <input
+                            type="text"
+                            id="name"
+                            name="name"
+                            placeholder="Enter your name"
+                            required>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="email">Email</label>
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            placeholder="Enter your email"
+                            required>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="password">Password</label>
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            placeholder="Create a password"
+                            required>
+                    </div>
+
+                    <button type="submit" class="login-button">
+                        Create Account
+                    </button>
+
+                </form>
+
+                <div class="login-divider">
+                    <span>OR</span>
+                </div>
+
+                <button class="google-button" type="button">
+                    Continue with Google
+                </button>
+
+                <p class="signup-text">
+                    Already have an account?
+                    <a href="{{ url_for('login') }}">Login</a>
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

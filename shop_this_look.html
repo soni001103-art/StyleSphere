@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Shop This Look | StyleSphere</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f7f1ea;
+            color: #2f211d;
+            min-height: 100vh;
+        }
+
+        .page {
+            width: 92%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 35px 0 70px;
+        }
+
+        /* HEADER */
+
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 45px;
+        }
+
+        .logo {
+            font-family: Georgia, serif;
+            font-size: 28px;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        .back-btn {
+            border: 1px solid #5b4037;
+            background: transparent;
+            color: #3a2924;
+            padding: 10px 18px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 13px;
+        }
+
+        .back-btn:hover {
+            background: #3a2924;
+            color: white;
+        }
+        .top-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .wishlist-icon-btn {
+            width: 42px;
+            height: 42px;
+            border: 1px solid #5b4037;
+            background: transparent;
+            color: #3a2924;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: 0.2s ease;
+        }
+
+        .wishlist-icon-btn:hover {
+            background: #3a2924;
+            color: white;
+        }
+
+        .wishlist-icon-btn svg {
+            width: 20px;
+            height: 20px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 1.5;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+     
+        /* HEADING */
+
+        .heading {
+            margin-bottom: 35px;
+        }
+
+        .eyebrow {
+            font-size: 11px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: #8a6d61;
+            margin-bottom: 10px;
+        }
+
+        #lookTitle {
+            font-family: Georgia, serif;
+            font-size: clamp(35px, 5vw, 58px);
+            font-weight: normal;
+            margin-bottom: 12px;
+        }
+
+        .heading-description {
+            font-size: 14px;
+            color: #806c63;
+            line-height: 1.6;
+            max-width: 650px;
+        }
+
+        /* PRODUCTS */
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 25px;
+        }
+
+        .product-card {
+            background: #fffaf5;
+            border-radius: 22px;
+            padding: 18px;
+            box-shadow: 0 15px 40px rgba(70, 45, 35, 0.08);
+            transition: transform 0.25s ease,
+                        box-shadow 0.25s ease;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 45px rgba(70, 45, 35, 0.13);
+        }
+
+        .product-image-wrapper {
+            width: 100%;
+            height: 330px;
+            background: #eee4da;
+            border-radius: 17px;
+            overflow: hidden;
+            margin-bottom: 18px;
+        }
+        .product-image-wrapper {
+            position: relative;
+        }
+
+        .product-wishlist-btn {
+            position: absolute;
+            top: 14px;
+            right: 14px;
+
+            width: 42px;
+            height: 42px;
+
+            border: none;
+            border-radius: 50%;
+
+            background: rgba(255, 250, 245, 0.92);
+            color: #3a2924;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            font-size: 23px;
+            line-height: 1;
+
+            cursor: pointer;
+
+            box-shadow: 0 4px 12px rgba(70, 45, 35, 0.12);
+
+            z-index: 5;
+
+            transition: 0.2s ease;
+        }
+
+        .product-wishlist-btn:hover {
+            transform: scale(1.08);
+        }
+
+        .product-wishlist-btn.saved {
+            color: #7a3f3f;
+        }
+
+        .product-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .image-placeholder {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #806c63;
+            font-size: 13px;
+        }
+
+        .product-type {
+            font-size: 10px;
+            letter-spacing: 1.8px;
+            text-transform: uppercase;
+            color: #92786d;
+            margin-bottom: 7px;
+        }
+
+        .product-name {
+            font-family: Georgia, serif;
+            font-size: 21px;
+            line-height: 1.35;
+            margin-bottom: 18px;
+        }
+
+        .shop-product-btn {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            width: 100%;
+
+            padding: 14px;
+
+            border-radius: 12px;
+
+            background: #3a2924;
+            color: white;
+
+            text-decoration: none;
+
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 1.3px;
+
+            transition: background 0.2s ease;
+        }
+
+        .shop-product-btn:hover {
+            background: #62473d;
+        }
+
+        /* EMPTY STATE */
+
+        .empty-message {
+            background: #fffaf5;
+            border-radius: 20px;
+            padding: 35px;
+            text-align: center;
+            color: #806c63;
+            font-size: 14px;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 700px) {
+
+            .page {
+                width: 94%;
+                padding-top: 22px;
+            }
+
+            .top-bar {
+                margin-bottom: 30px;
+            }
+
+            .logo {
+                font-size: 24px;
+            }
+
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .product-image-wrapper {
+                height: 360px;
+            }
+
+        }
+
+        @media (max-width: 450px) {
+
+            #lookTitle {
+                font-size: 38px;
+            }
+
+            .product-image-wrapper {
+                height: 320px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+<div class="page">
+
+    <!-- HEADER -->
+    <div class="top-bar">
+
+        <div class="logo">
+            StyleSphere
+        </div>
+
+        <div class="top-actions">
+
+            <button
+                class="wishlist-icon-btn"
+                type="button"
+                onclick="openWishlist()"
+                aria-label="Open wishlist"
+                title="Wishlist"
+            >
+
+                <svg
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                >
+                    <path d="M6 8.5V7a6 6 0 0 1 12 0v1.5"/>
+                    <path d="M4.5 8.5h15l1 12h-17z"/>
+                </svg>
+
+            </button>
+
+
+            <button
+                class="back-btn"
+                type="button"
+                onclick="goBack()"
+            >
+                ← BACK TO LOOK
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- HEADING -->
+
+    <div class="heading">
+
+        <div class="eyebrow">
+            Complete your look
+        </div>
+
+        <h1 id="lookTitle">
+            Shop This Look
+        </h1>
+
+        <p class="heading-description">
+            Explore the individual pieces from your personalized StyleSphere outfit.
+            Choose any product to view and shop it directly.
+        </p>
+
+    </div>
+
+
+    <!-- PRODUCTS -->
+
+    <div
+        class="products-grid"
+        id="productsGrid"
+    >
+    </div>
+
+</div>
+
+
+<script>
+
+    /* =========================================================
+       GET SELECTED LOOK
+       ========================================================= */
+
+    const looks =
+        JSON.parse(
+            sessionStorage.getItem("stylesphereLooks") || "[]"
+        );
+
+
+    const params =
+        new URLSearchParams(
+            window.location.search
+        );
+
+
+    const index =
+        Number(
+            params.get("index") || 0
+        );
+
+
+    const look =
+        looks[index];
+
+
+    /* =========================================================
+       LOAD PRODUCTS
+       ========================================================= */
+
+    function loadProducts() {
+
+        const grid =
+            document.getElementById(
+                "productsGrid"
+            );
+
+
+        grid.innerHTML = "";
+
+
+        if (
+            !look ||
+            !look.items ||
+            !Array.isArray(look.items) ||
+            look.items.length === 0
+        ) {
+
+            grid.innerHTML =
+                `
+                <div class="empty-message">
+                    No products are available for this look.
+                </div>
+                `;
+
+            return;
+
+        }
+
+
+        document.getElementById(
+            "lookTitle"
+        ).textContent =
+            look.title ||
+            "Shop This Look";
+
+
+        look.items.forEach(
+            function(item) {
+
+                if (!item) {
+                    return;
+                }
+
+
+                const card =
+                    document.createElement(
+                        "div"
+                    );
+
+                card.className =
+                    "product-card";
+
+
+                /* PRODUCT IMAGE */
+
+                const imageWrapper =
+                    document.createElement(
+                         "div"
+                    );
+
+                imageWrapper.className =
+                    "product-image-wrapper";
+                
+                /* WISHLIST HEART */
+
+                const wishlistButton =
+                    document.createElement(
+                        "button"
+                    );
+
+                    wishlistButton.type =
+                        "button";
+
+                    wishlistButton.className =
+                        "product-wishlist-btn";
+
+                    wishlistButton.setAttribute(
+                        "aria-label",
+                        "Save to wishlist"
+                    );
+
+                    wishlistButton.title =
+                        "Save to wishlist";
+
+                    wishlistButton.textContent =
+                        "♡";
+
+                    wishlistButton.addEventListener(
+                        "click",
+                        async function(event) {
+
+                            event.stopPropagation();
+
+                            const itemId = item.item_id;
+
+                            if (!itemId) {
+                                alert("Product information is unavailable.");
+                                return;
+                            }
+
+                            try {
+
+                                const response = await fetch(
+                                    "/wishlist/toggle/" + itemId,
+                                    {
+                                        method: "POST"
+                                    }
+                                );
+
+                                const result =
+                                    await response.json();
+
+                                    if (!result.success) {
+
+                                        alert(
+                                            result.message ||
+                                            "Could not update wishlist."
+                                        );
+
+                                        return;
+                                    }
+
+                                    if (result.saved) {
+
+                                        wishlistButton.textContent = "♥";
+
+                                        wishlistButton.classList.add(
+                                            "saved"
+                                        );
+
+                                        wishlistButton.setAttribute(
+                                            "aria-label",
+                                            "Remove from wishlist"
+                                        );
+
+                                        wishlistButton.title =
+                                            "Remove from wishlist";
+
+                                        } else {
+
+                                            wishlistButton.textContent = "♡";
+
+                                            wishlistButton.classList.remove(
+                                                "saved"
+                                            );
+
+                                            wishlistButton.setAttribute(
+                                                "aria-label",
+                                                "Save to wishlist"
+                                            );
+
+                                            wishlistButton.title =
+                                                "Save to wishlist";
+                                            }
+
+                                        } catch (error) {
+
+                                            console.error(
+                                                "Wishlist Error:",
+                                                error
+                                            );
+
+                                            alert(
+                                                "Something went wrong. Please try again."
+                                            );
+                                        }
+                                    }
+                                );
+
+
+                    imageWrapper.appendChild(
+                        wishlistButton
+                    );
+
+
+
+                if (item.image) {
+
+                    const img =
+                        document.createElement(
+                            "img"
+                        );
+
+                    img.className =
+                        "product-image";
+
+
+                    img.src =
+                        "/static/images/" +
+                        item.image;
+
+
+                    img.alt =
+                        item.name ||
+                        item.type ||
+                        "Fashion product";
+
+
+                    img.onerror =
+                        function() {
+
+                            imageWrapper.innerHTML =
+                                `
+                                <div class="image-placeholder">
+                                    Product image unavailable
+                                </div>
+                                 `;
+
+                        };
+
+
+                    imageWrapper.appendChild(
+                        img
+                    );
+
+                } else {
+
+                    imageWrapper.innerHTML =
+                        `
+                        <div class="image-placeholder">
+                            Product image unavailable
+                        </div>
+                        `;
+
+                }
+
+
+                card.appendChild(
+                    imageWrapper
+                );
+
+
+                /* PRODUCT TYPE */
+
+                const type =
+                    document.createElement(
+                        "div"
+                    );
+
+                type.className =
+                    "product-type";
+
+
+                type.textContent =
+                    item.type ||
+                    "Fashion item";
+
+
+                card.appendChild(
+                    type
+                );
+
+
+                /* PRODUCT NAME */
+
+                const name =
+                    document.createElement(
+                        "div"
+                    );
+
+                name.className =
+                    "product-name";
+
+
+                name.textContent =
+                    item.name ||
+                    "Fashion product";
+
+
+                card.appendChild(
+                    name
+                );
+
+
+                /* SHOP BUTTON */
+                /* =========================================================
+   SHOP BUTTON
+   ========================================================= */
+
+                const link =
+                    document.createElement("a");
+
+                    link.className =
+                        "shop-product-btn";
+
+                    link.href =
+                        "/shop/" + item.item_id;
+
+                    link.target =
+                        "_blank";
+
+                    link.rel =
+                        "noopener noreferrer";
+
+                    link.textContent =
+                        "SHOP THIS PRODUCT";
+
+                    card.appendChild(
+                        link
+                    );
+
+                    grid.appendChild(
+                        card
+                    );
+
+            }
+        );
+
+    }
+
+
+    /* =========================================================
+       BACK TO LOOK
+       ========================================================= */
+
+    function goBack() {
+
+        window.history.back();
+
+    }
+
+
+    /* =========================================================
+       START
+       ========================================================= */
+
+    loadProducts();
+    function openWishlist() {
+    window.location.href = "/wishlist";
+    }
+</script>
+
+</body>
+
+</html>

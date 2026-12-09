@@ -1,0 +1,1369 @@
+<!DOCTYPE html> 
+<html lang="en"> 
+<head> 
+    <meta charset="UTF-8"> 
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+ 
+    <title>Look Details | StyleSphere</title> 
+ 
+    <style> 
+        * { 
+            box-sizing: border-box; 
+            margin: 0; 
+            padding: 0; 
+        } 
+ 
+        body { 
+            font-family: Arial, sans-serif; 
+            background: #f7f1ea; 
+            color: #2f211d; 
+            min-height: 100vh; 
+        } 
+ 
+        .page { 
+            width: 92%; 
+            max-width: 1200px; 
+            margin: 0 auto; 
+            padding: 35px 0 60px; 
+        } 
+ 
+        /* HEADER */ 
+ 
+        .top-bar { 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            margin-bottom: 35px; 
+        } 
+ 
+        .logo { 
+            font-family: Georgia, serif; 
+            font-size: 28px; 
+            font-weight: bold; 
+            letter-spacing: 2px; 
+        } 
+ 
+        .back-btn { 
+            border: 1px solid #5b4037; 
+            background: transparent; 
+            color: #3a2924; 
+            padding: 10px 18px; 
+            border-radius: 25px; 
+            cursor: pointer; 
+            font-size: 13px; 
+        } 
+ 
+        .back-btn:hover { 
+            background: #3a2924; 
+            color: white; 
+        } 
+ 
+        /* TITLE */ 
+ 
+        .heading { 
+            margin-bottom: 30px; 
+        } 
+ 
+        .eyebrow { 
+            font-size: 11px; 
+            letter-spacing: 3px; 
+            text-transform: uppercase; 
+            color: #8a6d61; 
+            margin-bottom: 10px; 
+        } 
+ 
+        #lookTitle { 
+            font-family: Georgia, serif; 
+            font-size: clamp(35px, 5vw, 60px); 
+            font-weight: normal; 
+        } 
+ 
+        /* MAIN LOOK */ 
+ 
+        .look-container { 
+            display: grid; 
+            grid-template-columns: 1.3fr 1fr; 
+            gap: 35px; 
+            align-items: start; 
+        } 
+ 
+        /* IMAGE BOARD */ 
+ 
+        .image-board { 
+            background: #eee4da; 
+            border-radius: 25px; 
+            padding: 18px; 
+            display: grid; 
+            grid-template-columns: repeat(2, 1fr); 
+            gap: 15px; 
+        } 
+ 
+        .fashion-image { 
+            background: #e3d6ca; 
+            border-radius: 18px; 
+            overflow: hidden; 
+            min-height: 260px; 
+        } 
+ 
+        .fashion-image img { 
+            width: 100%; 
+            height: 100%; 
+            min-height: 260px; 
+            object-fit: cover; 
+            display: block; 
+        } 
+ 
+        .fashion-image.large { 
+            grid-column: span 2; 
+        } 
+ 
+        .fashion-image.large img { 
+            min-height: 390px; 
+        } 
+ 
+        .image-placeholder { 
+            min-height: 260px; 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            color: #806c63; 
+            font-size: 13px; 
+        } 
+ 
+        /* DETAILS */ 
+ 
+        .details-card { 
+            background: #fffaf5; 
+            border-radius: 25px; 
+            padding: 32px; 
+            box-shadow: 0 15px 40px rgba(70, 45, 35, 0.08); 
+        } 
+ 
+        .section-label { 
+            font-size: 11px; 
+            letter-spacing: 2px; 
+            text-transform: uppercase; 
+            color: #8a6d61; 
+            margin-bottom: 9px; 
+        } 
+ 
+        .outfit-name { 
+            font-family: Georgia, serif; 
+            font-size: 28px; 
+            margin-bottom: 25px; 
+        } 
+ 
+        .info-grid { 
+            display: grid; 
+            grid-template-columns: 1fr 1fr; 
+            gap: 18px; 
+            margin-bottom: 30px; 
+        } 
+ 
+        .info-box { 
+            background: #f5ede5; 
+            padding: 17px; 
+            border-radius: 15px; 
+        } 
+ 
+        .info-title { 
+            font-size: 10px; 
+            letter-spacing: 1.5px; 
+            text-transform: uppercase; 
+            color: #8a6d61; 
+            margin-bottom: 7px; 
+        } 
+ 
+        .info-value { 
+            font-size: 14px; 
+            font-weight: 600; 
+        } 
+ 
+        /* ITEMS */ 
+ 
+        .items-section { 
+            margin-top: 10px; 
+        } 
+ 
+        .item { 
+            display: flex; 
+            align-items: center; 
+            gap: 14px; 
+            padding: 12px 0; 
+            border-bottom: 1px solid #e6d9cf; 
+        } 
+ 
+        .item:last-child { 
+            border-bottom: none; 
+        } 
+ 
+        .item-image { 
+            width: 62px; 
+            height: 72px; 
+            border-radius: 10px; 
+            object-fit: cover; 
+            background: #eadfd5; 
+        } 
+ 
+        .item-info { 
+            flex: 1; 
+        } 
+ 
+        .item-type { 
+            font-size: 9px; 
+            letter-spacing: 1.5px; 
+            text-transform: uppercase; 
+            color: #92786d; 
+            margin-bottom: 4px; 
+        } 
+ 
+        .item-name { 
+            font-size: 14px; 
+            font-weight: 600; 
+        } 
+ 
+        /* WHY */ 
+ 
+        .why-section { 
+            margin-top: 28px; 
+            padding-top: 25px; 
+            border-top: 1px solid #e4d6cc; 
+        } 
+ 
+        .why-text { 
+            font-size: 14px; 
+            line-height: 1.7; 
+            color: #604d45; 
+        } 
+        /* REVIEW */
+
+.review-section {
+    margin-top: 30px;
+    padding-top: 25px;
+    border-top: 1px solid #e4d6cc;
+}
+
+.review-title {
+    font-family: Georgia, serif;
+    font-size: 22px;
+    margin-bottom: 8px;
+}
+
+.review-description {
+    font-size: 13px;
+    color: #806c63;
+    line-height: 1.6;
+    margin-bottom: 14px;
+}
+
+.star-rating {
+    display: flex;
+    gap: 5px;
+    margin-bottom: 7px;
+}
+
+.star-rating button {
+    border: none;
+    background: transparent;
+    color: #8a6d61;
+    font-size: 32px;
+    line-height: 1;
+    padding: 0;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.star-rating button:hover {
+    transform: scale(1.08);
+}
+
+.star-rating button.active {
+    color: #6f4b40;
+}
+
+.rating-text {
+    font-size: 12px;
+    color: #92786d;
+    margin-bottom: 15px;
+}
+
+.review-input {
+    width: 100%;
+    min-height: 110px;
+    resize: vertical;
+    border: 1px solid #dfd0c5;
+    border-radius: 12px;
+    background: #fffaf5;
+    color: #2f211d;
+    padding: 14px;
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    line-height: 1.6;
+    outline: none;
+}
+
+.review-input:focus {
+    border-color: #8a6d61;
+}
+
+.review-input::placeholder {
+    color: #a18d83;
+}
+
+.review-submit-btn {
+    width: 100%;
+    border: none;
+    padding: 14px;
+    margin-top: 12px;
+    border-radius: 12px;
+    background: #3a2924;
+    color: white;
+    cursor: pointer;
+    font-size: 12px;
+    letter-spacing: 1px;
+    transition: 0.2s ease;
+}
+
+.review-submit-btn:hover {
+    background: #62473d;
+}
+
+.review-message {
+    margin-top: 12px;
+    font-size: 12px;
+    color: #6f4b40;
+    min-height: 18px;
+}
+ 
+        /* SHOP */ 
+ 
+        .shop-section { 
+            margin-top: 30px; 
+            padding-top: 25px; 
+            border-top: 1px solid #e4d6cc; 
+        } 
+ 
+        .shop-title { 
+            font-family: Georgia, serif; 
+            font-size: 22px; 
+            margin-bottom: 15px; 
+        } 
+ 
+        .shop-description { 
+            font-size: 13px; 
+            color: #806c63; 
+            line-height: 1.6; 
+            margin-bottom: 15px; 
+        } 
+ 
+        .shop-btn { 
+            width: 100%; 
+            border: none; 
+            padding: 14px; 
+            border-radius: 12px; 
+            background: #3a2924; 
+            color: white; 
+            cursor: pointer; 
+            font-size: 12px; 
+            letter-spacing: 1px; 
+        } 
+ 
+        .shop-btn:hover { 
+            background: #62473d; 
+        } 
+ 
+        /* RESPONSIVE */ 
+ 
+        @media (max-width: 850px) { 
+ 
+            .look-container { 
+                grid-template-columns: 1fr; 
+            } 
+ 
+            .image-board { 
+                grid-template-columns: repeat(2, 1fr); 
+            } 
+        } 
+ 
+        @media (max-width: 550px) { 
+ 
+            .page { 
+                width: 94%; 
+                padding-top: 20px; 
+            } 
+ 
+            .top-bar { 
+                margin-bottom: 25px; 
+            } 
+ 
+            .image-board { 
+                grid-template-columns: 1fr; 
+            } 
+ 
+            .fashion-image.large { 
+                grid-column: span 1; 
+            } 
+ 
+            .fashion-image.large img { 
+                min-height: 300px; 
+            } 
+ 
+            .info-grid { 
+                grid-template-columns: 1fr; 
+            } 
+ 
+            .details-card { 
+                padding: 22px; 
+            } 
+        } 
+    </style> 
+</head> 
+ 
+<body> 
+ 
+<div class="page"> 
+ 
+    <!-- HEADER --> 
+ 
+    <div class="top-bar"> 
+ 
+        <div class="logo"> 
+            StyleSphere 
+        </div> 
+ 
+        <button 
+            class="back-btn" 
+            onclick="goBack()" 
+        > 
+            ← BACK TO LOOKS 
+        </button> 
+ 
+    </div> 
+ 
+ 
+    <!-- TITLE --> 
+ 
+    <div class="heading"> 
+ 
+        <div class="eyebrow"> 
+            Your personalized selection 
+        </div> 
+ 
+        <h1 id="lookTitle"> 
+            Your Look 
+        </h1> 
+ 
+    </div> 
+ 
+ 
+    <!-- MAIN --> 
+ 
+    <div class="look-container"> 
+ 
+        <!-- IMAGE BOARD --> 
+ 
+        <div 
+            class="image-board" 
+            id="imageBoard" 
+        > 
+        </div> 
+ 
+ 
+        <!-- DETAILS --> 
+ 
+        <div class="details-card"> 
+ 
+            <div class="section-label"> 
+                Style recommendation 
+            </div> 
+ 
+            <div 
+                class="outfit-name" 
+                id="outfitName" 
+            > 
+                Your Personalized Look 
+            </div> 
+ 
+ 
+            <!-- BASIC INFORMATION --> 
+ 
+            <div class="info-grid"> 
+ 
+                <div class="info-box"> 
+ 
+                    <div class="info-title"> 
+                        Occasion 
+                    </div> 
+ 
+                    <div 
+                        class="info-value" 
+                        id="occasion" 
+                    > 
+                        — 
+                    </div> 
+ 
+                </div> 
+ 
+ 
+                <div class="info-box"> 
+ 
+                    <div class="info-title"> 
+                        Mood 
+                    </div> 
+ 
+                    <div 
+                        class="info-value" 
+                        id="mood" 
+                    > 
+                        — 
+                    </div> 
+ 
+                </div> 
+ 
+ 
+                <div class="info-box"> 
+ 
+                    <div class="info-title"> 
+                        Estimated Budget 
+                    </div> 
+ 
+                    <div 
+                        class="info-value" 
+                        id="budget" 
+                    > 
+                        — 
+                    </div> 
+ 
+                </div> 
+ 
+ 
+                <div class="info-box"> 
+ 
+                    <div class="info-title"> 
+                        Footwear 
+                    </div> 
+ 
+                    <div 
+                        class="info-value" 
+                        id="footwear" 
+                    > 
+                        — 
+                    </div> 
+ 
+                </div> 
+ 
+            </div> 
+ 
+ 
+            <!-- ITEMS --> 
+ 
+            <div class="items-section"> 
+ 
+                <div class="section-label"> 
+                    What's in this look 
+                </div> 
+ 
+                <div id="itemsList"> 
+                </div> 
+ 
+            </div> 
+ 
+ 
+            <!-- WHY --> 
+ 
+            <div class="why-section"> 
+ 
+                <div class="section-label"> 
+                    Why this suits you 
+                </div> 
+ 
+                <p 
+                    class="why-text" 
+                    id="whyText" 
+                > 
+                    This look was selected using your StyleSphere profile. 
+                </p> 
+ 
+            </div>
+            <!-- RATE THIS LOOK -->
+
+<div class="review-section">
+
+    <div class="section-label">
+        Your experience
+    </div>
+
+    <div class="review-title">
+        Rate this look
+    </div>
+
+    <p class="review-description">
+        How would you rate this complete outfit recommendation?
+    </p>
+
+    <div class="star-rating" id="starRating">
+
+        <button type="button" data-rating="1">☆</button>
+        <button type="button" data-rating="2">☆</button>
+        <button type="button" data-rating="3">☆</button>
+        <button type="button" data-rating="4">☆</button>
+        <button type="button" data-rating="5">☆</button>
+
+    </div>
+
+    <div class="rating-text" id="ratingText">
+        Select a rating
+    </div>
+
+    <textarea
+        id="reviewText"
+        class="review-input"
+        placeholder="Tell us what you think about this look..."
+        maxlength="500"
+    ></textarea>
+
+    <button
+        type="button"
+        class="review-submit-btn"
+        onclick="submitReview()"
+    >
+        SUBMIT REVIEW
+    </button>
+
+    <div
+        class="review-message"
+        id="reviewMessage"
+    ></div>
+
+</div>
+ 
+ 
+            <!-- SHOP THIS LOOK --> 
+ 
+            <div class="shop-section"> 
+ 
+                <div class="shop-title"> 
+                    Shop this look 
+                </div> 
+ 
+                <p class="shop-description"> 
+                    Loved this look? Shop the individual pieces from this outfit. 
+                </p> 
+ 
+                <button 
+                    class="shop-btn" 
+                    type="button" 
+                    onclick="openShopThisLook()" 
+                > 
+                    SHOP THIS LOOK 
+                </button> 
+ 
+            </div> 
+ 
+        </div> 
+ 
+    </div> 
+ 
+</div> 
+ 
+ 
+<script> 
+ 
+    /* ========================================================= 
+       GET SELECTED LOOK 
+       ========================================================= */ 
+ 
+    const looks = 
+        JSON.parse( 
+            sessionStorage.getItem("stylesphereLooks") || "[]" 
+        ); 
+ 
+    const params = 
+        new URLSearchParams( 
+            window.location.search 
+        ); 
+ 
+    const index = 
+        Number( 
+            params.get("index") || 0 
+        ); 
+ 
+    const look = 
+        looks[index]; 
+ 
+ 
+    /* ========================================================= 
+       IF LOOK DOES NOT EXIST 
+       ========================================================= */ 
+ 
+    if (!look) { 
+ 
+        document.getElementById( 
+            "lookTitle" 
+        ).textContent = 
+            "Look not found"; 
+ 
+        document.getElementById( 
+            "outfitName" 
+        ).textContent = 
+            "Please return to your recommendations."; 
+ 
+    } else { 
+ 
+        loadLook(); 
+ 
+    } 
+ 
+ 
+    /* ========================================================= 
+       LOAD LOOK 
+       ========================================================= */ 
+ 
+    function loadLook() { 
+ 
+        document.getElementById( 
+            "lookTitle" 
+        ).textContent = 
+            look.title || 
+            "Your StyleSphere Look"; 
+ 
+ 
+        document.getElementById( 
+            "outfitName" 
+        ).textContent = 
+            look.outfit || 
+            look.title || 
+            "Personalized Outfit"; 
+ 
+ 
+        document.getElementById( 
+            "occasion" 
+        ).textContent = 
+            look.occasion || 
+            "Selected for you"; 
+ 
+ 
+        document.getElementById( 
+            "mood" 
+        ).textContent = 
+            look.mood || 
+            "Your style mood"; 
+ 
+ 
+        document.getElementById( 
+            "budget" 
+        ).textContent = 
+            look.estimated_budget || 
+            "Within your budget"; 
+ 
+ 
+        document.getElementById( 
+            "footwear" 
+        ).textContent = 
+            look.footwear || 
+            "Selected footwear"; 
+ 
+ 
+        document.getElementById( 
+            "whyText" 
+        ).textContent = 
+            look.why_it_suits_you || 
+            "This look was selected using your StyleSphere profile."; 
+ 
+ 
+        buildImages(); 
+ 
+        buildItems(); 
+ 
+    } 
+ 
+ 
+    /* ========================================================= 
+       IMAGE BOARD 
+       ========================================================= */ 
+ 
+    function buildImages() { 
+ 
+        const board = 
+            document.getElementById( 
+                "imageBoard" 
+            ); 
+ 
+        board.innerHTML = ""; 
+ 
+        const images = []; 
+ 
+ 
+        if (look.one_piece_image) { 
+ 
+            images.push({ 
+                src: look.one_piece_image, 
+                type: "Outfit" 
+            }); 
+ 
+        } 
+ 
+ 
+        if (look.traditional_dress_image) { 
+ 
+            images.push({ 
+                src: look.traditional_dress_image, 
+                type: "Traditional" 
+            }); 
+ 
+        } 
+ 
+ 
+        if (look.top_image) { 
+ 
+            images.push({ 
+                src: look.top_image, 
+                type: "Top" 
+            }); 
+ 
+        } 
+ 
+ 
+        if (look.bottom_image) { 
+ 
+            images.push({ 
+                src: look.bottom_image, 
+                type: "Bottom" 
+            }); 
+ 
+        } 
+ 
+ 
+        if (look.shoes_image) { 
+ 
+            images.push({ 
+                src: look.shoes_image, 
+                type: "Shoes" 
+            }); 
+ 
+        } 
+ 
+ 
+        if ( 
+            look.accessory_images && 
+            Array.isArray( 
+                look.accessory_images 
+            ) 
+        ) { 
+ 
+            look.accessory_images.forEach( 
+                function(image) { 
+ 
+                    if (image) { 
+ 
+                        images.push({ 
+                            src: image, 
+                            type: "Accessory" 
+                        }); 
+ 
+                    } 
+ 
+                } 
+            ); 
+ 
+        } 
+ 
+ 
+        images.forEach( 
+            function(item, position) { 
+ 
+                const wrapper = 
+                    document.createElement( 
+                        "div" 
+                    ); 
+ 
+                wrapper.className = 
+                    "fashion-image" + 
+                    ( 
+                        position === 0 
+                            ? " large" 
+                            : "" 
+                    ); 
+ 
+ 
+                const img = 
+                    document.createElement( 
+                        "img" 
+                    ); 
+ 
+                img.src = 
+                    "/static/images/" + 
+                    item.src; 
+ 
+                img.alt = 
+                    item.type; 
+ 
+ 
+                img.onerror = 
+                    function() { 
+ 
+                        wrapper.innerHTML = 
+                            '<div class="image-placeholder">' + 
+                            item.type + 
+                            '</div>'; 
+ 
+                    }; 
+ 
+ 
+                wrapper.appendChild(img); 
+ 
+                board.appendChild(wrapper); 
+ 
+            } 
+        ); 
+ 
+    } 
+ 
+ 
+    /* ========================================================= 
+       ITEM LIST 
+       ========================================================= */ 
+ 
+    function buildItems() { 
+ 
+        const list = 
+            document.getElementById( 
+                "itemsList" 
+            ); 
+ 
+        list.innerHTML = ""; 
+ 
+ 
+        if ( 
+            !look.items || 
+            !Array.isArray(look.items) || 
+            look.items.length === 0 
+        ) { 
+ 
+            list.innerHTML = 
+                '<div style="font-size:13px;color:#806c63;">' + 
+                'No individual products found for this look.' + 
+                '</div>'; 
+ 
+            return; 
+        } 
+ 
+ 
+        look.items.forEach( 
+            function(item) { 
+ 
+                addItem( 
+                    list, 
+                    item 
+                ); 
+ 
+            } 
+        ); 
+ 
+    } 
+ 
+ 
+    /* ========================================================= 
+       ADD ONE ITEM TO DETAILS LIST 
+       ========================================================= */ 
+ 
+    function addItem( 
+        list, 
+        item 
+    ) { 
+ 
+        if (!item) { 
+            return; 
+        } 
+ 
+ 
+        const row = 
+            document.createElement( 
+                "div" 
+            ); 
+ 
+        row.className = 
+            "item"; 
+ 
+ 
+        if (item.image) { 
+ 
+            const img = 
+                document.createElement( 
+                    "img" 
+                ); 
+ 
+            img.className = 
+                "item-image"; 
+ 
+            img.src = 
+                "/static/images/" + 
+                item.image; 
+ 
+            img.alt = 
+                item.name || 
+                item.type || 
+                "Fashion item"; 
+ 
+ 
+            img.onerror = 
+                function() { 
+ 
+                    img.style.display = 
+                        "none"; 
+ 
+                }; 
+ 
+ 
+            row.appendChild(img); 
+ 
+        } 
+ 
+ 
+        const info = 
+            document.createElement( 
+                "div" 
+            ); 
+ 
+        info.className = 
+            "item-info"; 
+ 
+ 
+        const typeElement = 
+            document.createElement( 
+                "div" 
+            ); 
+ 
+        typeElement.className = 
+            "item-type"; 
+ 
+        typeElement.textContent = 
+            item.type || 
+            "Item"; 
+ 
+ 
+        const nameElement = 
+            document.createElement( 
+                "div" 
+            ); 
+ 
+        nameElement.className = 
+            "item-name"; 
+ 
+        nameElement.textContent = 
+            item.name || 
+            "Fashion item"; 
+ 
+ 
+        info.appendChild( 
+            typeElement 
+        ); 
+ 
+        info.appendChild( 
+            nameElement 
+        ); 
+ 
+ 
+        row.appendChild(info); 
+ 
+        list.appendChild(row); 
+ 
+    } 
+ 
+ 
+    /* ========================================================= 
+       OPEN SHOP THIS LOOK 
+       ========================================================= */ 
+ 
+    function openShopThisLook() { 
+ 
+        if ( 
+            !look || 
+            !look.items || 
+            !Array.isArray(look.items) || 
+            look.items.length === 0 
+        ) { 
+ 
+            alert( 
+                "No products are available for this look." 
+            ); 
+ 
+            return; 
+        } 
+ 
+ 
+        /* 
+         * Pass the same look index to the new page. 
+         */ 
+ 
+        window.location.href = 
+            "/shop-this-look?index=" + 
+            index; 
+ 
+    } 
+ 
+ 
+    /* ========================================================= 
+       BACK 
+       ========================================================= */ 
+ 
+    function goBack() { 
+ 
+        window.history.back(); 
+ 
+    } 
+
+    /* =========================================================
+   LOOK REVIEW
+   ========================================================= */
+
+    let selectedRating = 0;
+
+    const starButtons =
+        document.querySelectorAll(
+            "#starRating button"
+        );
+
+    const ratingText =
+        document.getElementById(
+            "ratingText"
+        );
+
+    const ratingLabels = {
+        1: "Not for me",
+        2: "Could be better",
+        3: "It's nice",
+        4: "I like this look",
+        5: "Love this look!"
+    };
+
+
+/* =========================================================
+   STAR RATING
+   ========================================================= */
+
+    starButtons.forEach(
+        function(button) {
+
+            button.addEventListener(
+                "click",
+                function() {
+
+                    selectedRating =
+                        Number(
+                            button.dataset.rating
+                        );
+
+                    updateStars();
+
+                }
+            );
+
+        }
+    );
+
+
+    function updateStars() {
+
+        starButtons.forEach(
+            function(button) {
+
+                const rating =
+                    Number(
+                        button.dataset.rating
+                    );
+
+                if (rating <= selectedRating) {
+
+                    button.textContent = "★";
+
+                    button.classList.add(
+                        "active"
+                    );
+
+                } else {
+
+                    button.textContent = "☆";
+
+                    button.classList.remove(
+                        "active"
+                    );
+
+                }
+
+            }
+        );
+
+
+        ratingText.textContent =
+            ratingLabels[selectedRating] ||
+            "Select a rating";
+
+    }
+
+
+/* =========================================================
+   CREATE LOOK KEY
+   ========================================================= */
+
+    function getLookKey() {
+
+        if (look.look_key) {
+
+            return String(
+                look.look_key
+            );
+
+        }
+
+        return [
+            look.title || "",
+            look.outfit || "",
+            look.occasion || "",
+            look.mood || ""
+        ].join("|");
+
+    }
+
+
+/* =========================================================
+   SUBMIT REVIEW
+   ========================================================= */
+
+    async function submitReview() {
+
+        if (!look) {
+
+            return;
+
+        }
+
+
+        if (selectedRating === 0) {
+
+            alert(
+                "Please select a rating first."
+            );
+
+            return;
+
+        }    
+
+    
+
+
+        const reviewText =
+            document.getElementById(
+                "reviewText"
+            ).value.trim();
+
+
+        if (!reviewText) {
+
+            alert(
+                "Please write a short review."
+            );
+
+            return;
+
+        }
+
+
+        const message =
+            document.getElementById(
+                "reviewMessage"
+             );
+        const submitButton =
+            document.querySelector(
+                ".review-submit-btn"
+            );
+
+
+        submitButton.disabled = true;
+
+        submitButton.textContent =
+            "SUBMITTING...";
+
+
+        try {
+
+            const response =
+                await fetch(
+                    "/submit-look-review",
+                    {
+                        method: "POST",
+
+                        headers: {
+                            "Content-Type":
+                                "application/json"
+                        },
+
+                        body: JSON.stringify({
+                            look_key:
+                                getLookKey(),
+
+                            rating:
+                                selectedRating,
+
+                            review_text:
+                                reviewText
+                        })
+                    }
+                );
+
+
+            const result =
+                await response.json();
+
+
+            if (!result.success) {
+
+                message.textContent =
+                    result.message ||
+                    "Could not submit your review.";
+
+                return;
+
+            }
+
+
+            message.textContent =
+                "Thank you! Your review has been submitted. ♡";
+
+
+            document.getElementById(
+                "reviewText"
+            ).value = "";
+
+
+            selectedRating = 0;
+
+            updateStars();
+
+        }
+
+        catch (error) {
+
+            console.error(
+                "Review Error:",
+                error
+            );
+
+            message.textContent =
+                "Something went wrong. Please try again.";
+
+        }
+
+        finally {
+
+            submitButton.disabled = false;
+
+            submitButton.textContent =
+                "SUBMIT REVIEW";
+
+        }
+    }
+</script> 
+ 
+</body> 
+</html> 

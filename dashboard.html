@@ -1,0 +1,1328 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Dashboard | StyleSphere</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background: #f6f0e8;
+            color: #332522;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        .dashboard {
+            min-height: 100vh;
+            padding: 28px 55px 50px;
+        }
+
+
+        /* ================================
+           HEADER
+           ================================ */
+
+        .dashboard-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            padding-bottom: 22px;
+
+            border-bottom: 1px solid rgba(58,37,34,0.13);
+        }
+
+        .logo {
+            font-family: Georgia, "Times New Roman", serif;
+
+            font-size: 28px;
+
+            color: #3a2522;
+
+            letter-spacing: -0.5px;
+        }
+
+        .logo span {
+            color: #b77777;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 22px;
+        }
+
+        .welcome-small {
+            font-size: 9px;
+
+            letter-spacing: 2px;
+
+            text-transform: uppercase;
+
+            color: #8b7770;
+        }
+
+        .profile-link {
+            padding: 10px 18px;
+
+            border: 1px solid #3a2522;
+
+            border-radius: 30px;
+
+            text-decoration: none;
+
+            color: #3a2522;
+
+            font-size: 8px;
+
+            letter-spacing: 1.5px;
+
+            text-transform: uppercase;
+
+            transition: all 0.25s ease;
+        }
+
+        .profile-link:hover {
+            background: #3a2522;
+            color: #fff8ef;
+        }
+        .logout-link {
+            padding: 10px 18px;
+            border: 1px solid #b77777;
+            border-radius: 30px;
+            text-decoration: none;
+            color: #8f5f5f;
+            font-size: 8px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            transition: all 0.25s ease;
+        }
+
+        .logout-link:hover {
+            background: #b77777;
+            color: #fff8ef;
+        }
+
+
+        /* ================================
+           HERO
+           ================================ */
+
+        .dashboard-hero {
+            margin-top: 55px;
+
+            display: grid;
+
+            grid-template-columns: 1.3fr 0.7fr;
+
+            gap: 35px;
+
+            align-items: stretch;
+        }
+
+        .hero-content {
+            padding: 20px 0;
+        }
+
+        .eyebrow {
+            font-size: 9px;
+
+            letter-spacing: 4px;
+
+            text-transform: uppercase;
+
+            color: #947b71;
+
+            margin-bottom: 17px;
+        }
+
+        .hero-content h1 {
+            font-family: Georgia, "Times New Roman", serif;
+
+            font-size: clamp(48px, 6vw, 78px);
+
+            font-weight: 400;
+
+            line-height: 0.94;
+
+            letter-spacing: -3px;
+        }
+
+        .hero-content h1 span {
+            color: #b77777;
+        }
+
+        .hero-text {
+            max-width: 570px;
+
+            margin-top: 25px;
+
+            font-size: 13px;
+
+            line-height: 1.8;
+
+            color: #76645e;
+        }
+
+        .stylist-button {
+            display: inline-flex;
+
+            margin-top: 30px;
+
+            padding: 15px 27px;
+
+            border-radius: 30px;
+
+            background: #3a2522;
+
+            color: #fff8ef;
+
+            text-decoration: none;
+
+            font-size: 9px;
+
+            letter-spacing: 2px;
+
+            text-transform: uppercase;
+
+            transition:
+                transform 0.25s ease,
+                background 0.25s ease;
+        }
+
+        .stylist-button:hover {
+            transform: translateY(-3px);
+
+            background: #53362f;
+        }
+
+
+        /* ================================
+           HERO VISUAL
+           ================================ */
+
+        .hero-visual {
+            min-height: 390px;
+            border-radius: 20px;
+            overflow: hidden;
+            position: relative;
+            background: #ddd;
+        }       
+
+        .hero-visual img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            position: absolute;
+            inset: 0;
+        }
+        .hero-caption {
+
+            position: absolute;
+
+            left: 23px;
+
+            bottom: 22px;
+
+            color: white;
+        }
+
+        .hero-caption small {
+
+            display: block;
+
+            font-size: 7px;
+
+            letter-spacing: 2px;
+
+            text-transform: uppercase;
+
+            margin-bottom: 7px;
+
+            opacity: 0.75;
+        }
+
+        .hero-caption strong {
+
+            font-family: Georgia, "Times New Roman", serif;
+
+            font-size: 23px;
+
+            font-weight: 400;
+        }
+
+
+        /* ================================
+           MAIN FEATURES
+           ================================ */
+
+        .section-heading {
+
+            margin-top: 60px;
+
+            margin-bottom: 22px;
+        }
+
+        .section-heading p {
+
+            font-size: 8px;
+
+            letter-spacing: 3px;
+
+            text-transform: uppercase;
+
+            color: #947b71;
+
+            margin-bottom: 8px;
+        }
+
+        .section-heading h2 {
+
+            font-family: Georgia, "Times New Roman", serif;
+
+            font-size: 34px;
+
+            font-weight: 400;
+        }
+
+        .feature-grid {
+
+            display: grid;
+
+            grid-template-columns: 1.4fr 1fr 1fr;
+
+            gap: 16px;
+        }
+
+        .feature-card {
+
+            min-height: 230px;
+
+            padding: 28px;
+
+            background: #fbf7f1;
+
+            border: 1px solid rgba(58,37,34,0.10);
+
+            border-radius: 17px;
+
+            text-decoration: none;
+
+            color: #3a2522;
+
+            display: flex;
+
+            flex-direction: column;
+
+            justify-content: space-between;
+
+            transition:
+                transform 0.25s ease,
+                box-shadow 0.25s ease;
+        }
+
+        .feature-card:hover {
+
+            transform: translateY(-5px);
+
+            box-shadow:
+                0 18px 45px rgba(55,37,31,0.10);
+        }
+
+        .feature-card.main-feature {
+
+            background: #3a2522;
+
+            color: #fff8ef;
+        }
+
+        .feature-number {
+
+            font-size: 8px;
+
+            letter-spacing: 2px;
+
+            opacity: 0.55;
+        }
+
+        .feature-card h3 {
+
+            font-family: Georgia, "Times New Roman", serif;
+
+            font-size: 29px;
+
+            font-weight: 400;
+
+            line-height: 1.05;
+        }
+
+        .feature-card p {
+
+            margin-top: 12px;
+
+            font-size: 10px;
+
+            line-height: 1.6;
+
+            color: #806f68;
+        }
+
+        .main-feature p {
+
+            color: rgba(255,248,239,0.65);
+        }
+
+        .feature-arrow {
+
+            align-self: flex-end;
+
+            font-size: 20px;
+
+            opacity: 0.7;
+        }
+
+
+        /* ================================
+           DISCOVER
+           ================================ */
+
+        .discover-grid {
+
+            display: grid;
+
+            grid-template-columns: repeat(4, 1fr);
+
+            gap: 14px;
+        }
+
+        .discover-card {
+
+            position: relative;
+
+            height: 260px;
+
+            border-radius: 14px;
+
+            overflow: hidden;
+
+            text-decoration: none;
+
+            background: #ddd;
+        }
+
+        .discover-card img {
+
+            width: 100%;
+
+            height: 100%;
+
+            object-fit: cover;
+
+            display: block;
+
+            transition: transform 0.45s ease;
+        }
+
+        .discover-card:hover img {
+
+            transform: scale(1.05);
+        }
+
+        .discover-card::after {
+
+            content: "";
+
+            position: absolute;
+
+            inset: 0;
+
+            background:
+                linear-gradient(
+                    transparent 40%,
+                    rgba(15,11,10,0.78)
+                );
+        }
+
+        .discover-label {
+
+            position: absolute;
+
+            z-index: 2;
+
+            left: 16px;
+
+            bottom: 16px;
+
+            color: white;
+        }
+
+        .discover-label small {
+
+            display: block;
+
+            font-size: 7px;
+
+            letter-spacing: 2px;
+
+            text-transform: uppercase;
+
+            opacity: 0.7;
+
+            margin-bottom: 5px;
+        }
+
+        .discover-label strong {
+
+            font-family: Georgia, "Times New Roman", serif;
+
+            font-size: 21px;
+
+            font-weight: 400;
+        }
+
+
+        /* ================================
+           PROFILE STRIP
+           ================================ */
+
+        .profile-strip {
+
+            margin-top: 55px;
+
+            padding: 25px 28px;
+
+            border-radius: 15px;
+
+            background: #e9ddd2;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            gap: 20px;
+        }
+
+        .profile-strip-text small {
+
+            display: block;
+
+            font-size: 7px;
+
+            letter-spacing: 2px;
+
+            text-transform: uppercase;
+
+            color: #806f68;
+
+            margin-bottom: 6px;
+        }
+
+        .profile-strip-text strong {
+
+            font-family: Georgia, "Times New Roman", serif;
+
+            font-size: 23px;
+
+            font-weight: 400;
+        }
+
+        .profile-strip a {
+
+            padding: 11px 20px;
+
+            border-radius: 30px;
+
+            background: #3a2522;
+
+            color: #fff8ef;
+
+            text-decoration: none;
+
+            font-size: 8px;
+
+            letter-spacing: 1.5px;
+
+            text-transform: uppercase;
+
+            transition: transform 0.25s ease;
+        }
+
+        .profile-strip a:hover {
+
+            transform: translateY(-2px);
+        }
+        /* ================================
+   STYLE SNAPSHOT
+   ================================ */
+
+.style-snapshot {
+    margin-top: 55px;
+}
+
+.snapshot-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+}
+
+.snapshot-card {
+    background: #fbf7f1;
+    border: 1px solid rgba(58,37,34,0.10);
+    border-radius: 15px;
+    padding: 22px;
+    min-height: 120px;
+}
+
+.snapshot-card small {
+    display: block;
+    font-size: 7px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #947b71;
+    margin-bottom: 10px;
+}
+
+.snapshot-card strong {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 21px;
+    font-weight: 400;
+    color: #3a2522;
+    text-transform: capitalize;
+}
+
+@media (max-width: 950px) {
+
+    .snapshot-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .snapshot-grid {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+
+        /* ================================
+           RESPONSIVE
+           ================================ */
+
+        @media (max-width: 950px) {
+
+            .dashboard {
+
+                padding: 25px;
+            }
+
+            .dashboard-hero {
+
+                grid-template-columns: 1fr;
+            }
+
+            .feature-grid {
+
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .main-feature {
+
+                grid-column: 1 / -1;
+            }
+
+            .discover-grid {
+
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 600px) {
+
+            .dashboard-header {
+
+                align-items: flex-start;
+            }
+
+            .header-right {
+
+                flex-direction: column;
+
+                align-items: flex-end;
+
+                gap: 10px;
+            }
+
+            .dashboard-hero {
+
+                margin-top: 30px;
+            }
+
+            .feature-grid,
+            .discover-grid {
+
+                grid-template-columns: 1fr;
+            }
+
+            .main-feature {
+
+                grid-column: auto;
+            }
+
+            .profile-strip {
+
+                flex-direction: column;
+
+                align-items: flex-start;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+<div class="dashboard">
+
+
+    <!-- ================================
+         HEADER
+         ================================ -->
+
+    <header class="dashboard-header">
+
+        <div class="logo">
+
+            Style<span>Sphere</span>
+
+        </div>
+
+
+        <div class="header-right">
+
+            <div class="welcome-small">
+
+                Welcome, {{ session["user_name"] }}
+
+            </div>
+
+
+            <a
+                href="{{ url_for('style_profile') }}"
+                class="profile-link"
+            >
+
+                My Style Profile
+
+            </a>
+
+        </div>
+
+    </header>
+
+
+
+    <!-- ================================
+         HERO
+         ================================ -->
+
+    <section class="dashboard-hero">
+
+
+        <div class="hero-content">
+
+            <p class="eyebrow">
+
+                {% if profile["gender"] == "Women" %}
+
+                    Your personal style space
+
+                {% else %}
+
+                    Your personal style space
+
+                {% endif %}
+
+            </p>
+
+
+            <h1>
+
+                Dress<br>
+
+                like <span>you.</span>
+
+            </h1>
+
+
+            <p class="hero-text">
+
+                StyleSphere brings your personal preferences,
+                fit, colour direction and style identity together
+                to help you discover what to wear with less effort.
+
+            </p>
+
+
+            <a
+                 href="{{ url_for('ai_stylist') }}"
+                 class="stylist-button"
+>
+                 Open AI Stylist →
+            </a>
+
+        </div>
+
+
+
+        <div class="hero-visual">
+
+    {% if profile["gender"] == "Women" %}
+
+        <img
+            src="{{ url_for('static', filename='images/dashboard_women/dw1.jpg') }}"
+            alt="Women's fashion"
+        >
+
+    {% else %}
+
+        <img
+            src="{{ url_for('static', filename='images/dashboard_men/dm1.jpg') }}"
+            alt="Men's fashion"
+        >
+
+    {% endif %}
+
+    <div class="hero-caption">
+
+        <small>
+            StyleSphere
+        </small>
+
+        <strong>
+            Find your next look.
+        </strong>
+
+    </div>
+
+</div>
+    </section>
+
+
+
+    <!-- ================================
+         MAIN FEATURES
+         ================================ -->
+
+    <div class="section-heading">
+
+        <p>
+
+            Your Style Toolkit
+
+        </p>
+
+
+        <h2>
+
+            Start with what you need.
+
+        </h2>
+
+    </div>
+
+
+
+    <section class="feature-grid">
+
+
+        <a
+            href="{{ url_for('ai_stylist') }}"
+            class="feature-card main-feature"
+        >
+
+
+            <div class="feature-number">
+
+                01
+
+            </div>
+
+
+            <div>
+
+                <h3>
+
+                    AI Stylist
+
+                </h3>
+
+
+                <p>
+
+                    Tell StyleSphere what you need to wear,
+                    where you're going and what you're feeling.
+                    Get a personalised look built around you.
+
+                </p>
+
+            </div>
+
+
+            <div class="feature-arrow">
+
+                ↗
+
+            </div>
+
+        </a>
+
+
+
+        <a
+            href="#create-outfit"
+            class="feature-card"
+        >
+
+            <div class="feature-number">
+
+                02
+
+            </div>
+
+
+            <div>
+
+                <h3>
+
+                    Create My Outfit
+
+                </h3>
+
+
+                <p>
+
+                    Build a complete look with coordinated
+                    clothing, footwear and accessories.
+
+                </p>
+
+            </div>
+
+
+            <div class="feature-arrow">
+
+                ↗
+
+            </div>
+
+        </a>
+
+
+
+        <a
+            href="#style-item"
+            class="feature-card"
+        >
+
+            <div class="feature-number">
+
+                03
+
+            </div>
+
+
+            <div>
+
+                <h3>
+
+                    Style My Item
+
+                </h3>
+
+
+                <p>
+
+                    Start with something you already own
+                    and discover new ways to wear it.
+
+                </p>
+
+            </div>
+
+
+            <div class="feature-arrow">
+
+                ↗
+
+            </div>
+
+        </a>
+
+    </section>
+    <!-- ================================
+     YOUR STYLE SNAPSHOT
+     ================================ -->
+
+<section class="style-snapshot">
+
+    <div class="section-heading">
+
+        <p>
+            Your Style
+        </p>
+
+        <h2>
+            Your Style Snapshot.
+        </h2>
+
+    </div>
+
+    <div class="snapshot-grid">
+
+        <div class="snapshot-card">
+
+            <small>
+                Gender
+            </small>
+
+            <strong>
+                {{ profile["gender"] }}
+            </strong>
+
+        </div>
+
+        <div class="snapshot-card">
+            <small>
+                Body Shape
+            </small>
+
+            <strong>
+                {{ profile["body_type"] }}
+            </strong>
+
+        </div>
+
+
+        <div class="snapshot-card">
+
+            <small>
+                Preferred Fit
+            </small>
+
+            <strong>
+                {{ profile["preferred_fit"] }}
+            </strong>
+
+        </div>
+
+
+        <div class="snapshot-card">
+
+            <small>
+                Budget
+            </small>
+
+            <strong>
+                ₹{{ profile["budget"] }}
+            </strong>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+    <!-- ================================
+         DISCOVER
+         ================================ -->
+
+    <div class="section-heading">
+
+        <p>
+
+            Discover
+
+        </p>
+
+
+        <h2>
+
+            Explore what is in style.
+
+        </h2>
+
+    </div>
+
+
+
+    <section class="discover-grid">
+
+
+        <!-- TRENDING -->
+
+        <a
+            href="#trending"
+            class="discover-card"
+        >
+
+            {% if profile["gender"] == "Women" %}
+
+                <img
+                    src="{{ url_for(
+                        'static',
+                        filename='images/dashboard_women/dw2.jpg'
+                    ) }}"
+                    alt="Women's trending fashion"
+                >
+
+            {% else %}
+
+                <img
+                    src="{{ url_for(
+                        'static',
+                        filename='images/dashboard_men/dm2.jpg'
+                    ) }}"
+                    alt="Men's trending fashion"
+                >
+
+            {% endif %}
+
+
+            <div class="discover-label">
+
+                <small>
+
+                    What's hot
+
+                </small>
+
+
+                <strong>
+
+                    Trending
+
+                </strong>
+
+            </div>
+
+        </a>
+
+
+
+        <!-- FESTIVALS -->
+
+        <a
+            href="#festivals"
+            class="discover-card"
+        >
+
+            {% if profile["gender"] == "Women" %}
+
+                <img
+                    src="{{ url_for(
+                        'static',
+                        filename='images/dashboard_women/dw3.jpg'
+                    ) }}"
+                    alt="Women's festival fashion"
+                >
+
+            {% else %}
+
+                <img
+                    src="{{ url_for(
+                        'static',
+                        filename='images/dashboard_men/dm3.jpg'
+                    ) }}"
+                    alt="Men's festival fashion"
+                >
+
+            {% endif %}
+
+
+            <div class="discover-label">
+
+                <small>
+
+                    Celebrate in style
+
+                </small>
+
+
+                <strong>
+
+                    Festivals
+
+                </strong>
+
+            </div>
+
+        </a>
+
+
+
+        <!-- OCCASIONS -->
+
+        <a
+            href="#occasions"
+            class="discover-card"
+        >
+
+            {% if profile["gender"] == "Women" %}
+
+                <img
+                    src="{{ url_for(
+                        'static',
+                        filename='images/dashboard_women/dw4.jpg'
+                    ) }}"
+                    alt="Women's occasion fashion"
+                >
+
+            {% else %}
+
+                <img
+                    src="{{ url_for(
+                        'static',
+                        filename='images/dashboard_men/dm4.jpg'
+                    ) }}"
+                    alt="Men's occasion fashion"
+                >
+
+            {% endif %}
+
+
+            <div class="discover-label">
+
+                <small>
+
+                    Dress for it
+
+                </small>
+
+
+                <strong>
+
+                    Occasions
+
+                </strong>
+
+            </div>
+
+        </a>
+
+
+
+        <!-- NEW ARRIVALS -->
+
+        <a
+            href="#new-arrivals"
+            class="discover-card"
+        >
+
+            {% if profile["gender"] == "Women" %}
+
+                <img
+                    src="{{ url_for(
+                        'static',
+                        filename='images/dashboard_women/dw5.jpg'
+                    ) }}"
+                    alt="Women's new arrivals"
+                >
+
+            {% else %}
+
+                <img
+                    src="{{ url_for(
+                        'static',
+                        filename='images/dashboard_men/dm5.jpg'
+                    ) }}"
+                    alt="Men's new arrivals"
+                >
+
+            {% endif %}
+
+
+            <div class="discover-label">
+
+                <small>
+
+                    Fresh picks
+
+                </small>
+
+
+                <strong>
+
+                    New Arrivals
+
+                </strong>
+
+            </div>
+
+        </a>
+
+    </section>
+
+
+
+    <!-- ================================
+         PROFILE STRIP
+         ================================ -->
+
+    <section class="profile-strip">
+
+        <div class="profile-strip-text">
+
+            <small>
+
+                Your personalisation
+
+            </small>
+
+
+            <strong>
+
+                Keep your style profile up to date.
+
+            </strong>
+
+        </div>
+
+
+        <a
+            href="{{ url_for('style_profile') }}"
+        >
+
+            Update Profile →
+
+        </a>
+
+    </section>
+
+
+</div>
+
+</body>
+
+</html>

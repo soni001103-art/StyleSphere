@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Products | StyleSphere Admin</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: #f7f1ea;
+            color: #3a2924;
+            font-family: Arial, sans-serif;
+        }
+
+        .sidebar {
+            position: fixed;
+            left: 0;
+            top: 0;
+            width: 250px;
+            height: 100vh;
+            background: #3a2924;
+            color: white;
+            padding: 35px 25px;
+        }
+
+        .logo {
+            font-family: Georgia, serif;
+            font-size: 30px;
+            margin-bottom: 55px;
+        }
+
+        .admin-label {
+            font-size: 10px;
+            letter-spacing: 2px;
+            color: #cdb9ad;
+            margin-bottom: 8px;
+        }
+
+        .admin-name {
+            font-family: Georgia, serif;
+            font-size: 18px;
+            margin-bottom: 45px;
+        }
+
+        .nav-item {
+            display: block;
+            padding: 14px 12px;
+            margin-bottom: 7px;
+            color: #e7dcd5;
+            text-decoration: none;
+            border-radius: 8px;
+            font-size: 13px;
+        }
+
+        .nav-item:hover,
+        .nav-item.active {
+            background: #594138;
+            color: white;
+        }
+
+        .back {
+            position: absolute;
+            bottom: 30px;
+            left: 25px;
+            color: #d8c8be;
+            text-decoration: none;
+            font-size: 12px;
+        }
+
+        .main {
+            margin-left: 250px;
+            padding: 45px 50px;
+        }
+
+        .top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 30px;
+        }
+
+        .section-label {
+            font-size: 11px;
+            letter-spacing: 2px;
+            color: #8b6b5c;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        h1 {
+            font-family: Georgia, serif;
+            font-size: 42px;
+            font-weight: normal;
+            margin: 0;
+        }
+
+        .add-button {
+            background: #3a2924;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            padding: 14px 22px;
+            text-decoration: none;
+            font-size: 12px;
+            letter-spacing: 1px;
+        }
+
+        .product-count {
+            color: #806c63;
+            font-size: 13px;
+            margin-bottom: 20px;
+        }
+
+        .table-wrapper {
+            background: #fffaf5;
+            border: 1px solid #eaded5;
+            border-radius: 18px;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            min-width: 1050px;
+            border-collapse: collapse;
+        }
+
+        th {
+            text-align: left;
+            font-size: 11px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: #806c63;
+            padding: 18px 15px;
+            border-bottom: 1px solid #e4d6cc;
+            white-space: nowrap;
+        }
+
+        td {
+            padding: 15px;
+            font-size: 12px;
+            border-bottom: 1px solid #eee3dc;
+            vertical-align: middle;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        .product-image {
+            width: 55px;
+            height: 70px;
+            object-fit: cover;
+            border-radius: 7px;
+            background: #eee4dc;
+        }
+
+        .product-name {
+            font-family: Georgia, serif;
+            font-size: 15px;
+        }
+
+        .edit-button {
+            display: inline-block;
+            padding: 8px 12px;
+            border-radius: 7px;
+            background: #eee2da;
+            color: #4c342b;
+            text-decoration: none;
+            font-size: 11px;
+            margin-right: 5px;
+        }
+
+        .delete-button {
+            padding: 8px 12px;
+            border: none;
+            border-radius: 7px;
+            background: #ead4d0;
+            color: #713d38;
+            font-size: 11px;
+            cursor: pointer;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<aside class="sidebar">
+
+    <div class="logo">
+        StyleSphere
+    </div>
+
+    <div class="admin-label">
+        Administrator
+    </div>
+
+    <div class="admin-name">
+        StyleSphere Admin
+    </div>
+
+    <a href="/admin-dashboard"
+       class="nav-item">
+        Dashboard
+    </a>
+
+    <a href="/admin-products"
+       class="nav-item active">
+        Products
+    </a>
+
+    <a href="#"
+       class="nav-item">
+        Trending & New Arrivals
+    </a>
+
+    <a href="#"
+       class="nav-item">
+        Analytics
+    </a>
+
+    <a href="#"
+       class="nav-item">
+        Reviews
+    </a>
+
+    <a href="/"
+       class="back">
+        ← Back to StyleSphere
+    </a>
+
+</aside>
+
+
+<main class="main">
+
+    <div class="top">
+
+        <div>
+            <div class="section-label">
+                StyleSphere Administration
+            </div>
+
+            <h1>Products</h1>
+        </div>
+
+        <a href="/admin-products/add-page"
+           class="add-button">
+            + ADD PRODUCT
+        </a>
+
+    </div>
+
+
+    <div class="product-count">
+        {{ products|length }} products currently available
+    </div>
+
+
+    <div class="table-wrapper">
+
+        <table>
+
+            <thead>
+
+                <tr>
+                    <th>ID</th>
+                    <th>Image</th>
+                    <th>Name</th>
+                    <th>Gender</th>
+                    <th>Type</th>
+                    <th>Style</th>
+                    <th>Occasion</th>
+                    <th>Price</th>
+                    <th>Actions</th>
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for product in products %}
+
+                <tr>
+
+                    <td>
+                        {{ product.item_id }}
+                    </td>
+
+                    <td>
+
+                        {% if product.image %}
+                
+
+                        <img
+                            src="{{ url_for('static', filename='images/' + product.image) }}"
+                            class="product-image"
+                            alt="{{ product.name }} - {{ product.image }}"
+
+                        >
+
+                        {% else %}
+
+                        <div class="product-image"></div>
+
+                        {% endif %}
+
+                    </td>
+
+                    <td>
+
+                        <div class="product-name">
+                            {{ product.name }}
+                        </div>
+
+                    </td>
+
+                    <td>
+                        {{ product.gender }}
+                    </td>
+
+                    <td>
+                        {{ product.item_type }}
+                    </td>
+
+                    <td>
+                        {{ product.style }}
+                    </td>
+
+                    <td>
+                        {{ product.occasion }}
+                    </td>
+
+                    <td>
+                        ₹{{ product.item_price or 0 }}
+                    </td>
+
+                    <td>
+
+                        <a
+                            href="/admin-products/edit/{{ product.item_id }}"
+                            class="edit-button">
+                            EDIT
+                        </a>
+
+                        <form
+                            method="POST"
+                            action="/admin-products/delete/{{ product.item_id }}"
+                            style="display:inline;"
+                            onsubmit="return confirm('Delete this product?');">
+
+                            <button
+                                type="submit"
+                                class="delete-button">
+                                DELETE
+                            </button>
+
+                        </form>
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</main>
+
+</body>
+</html>

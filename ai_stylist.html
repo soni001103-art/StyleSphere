@@ -1,0 +1,2160 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AI Stylist | StyleSphere</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: #f7f0e8;
+            color: #332522;
+            font-family: Arial, Helvetica, sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* =========================================================
+           PAGE
+           ========================================================= */
+
+        .stylist-page {
+            min-height: 100vh;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* =========================================================
+           AMBIENT BACKGROUND
+           ========================================================= */
+
+        .ambient-one,
+        .ambient-two,
+        .ambient-three {
+            position: absolute;
+            border-radius: 50%;
+            pointer-events: none;
+            filter: blur(2px);
+            z-index: 0;
+        }
+
+        .ambient-one {
+            width: 520px;
+            height: 520px;
+            top: -230px;
+            right: -160px;
+            background: rgba(199, 154, 154, 0.18);
+            animation: floatOne 10s ease-in-out infinite;
+        }
+
+        .ambient-two {
+            width: 420px;
+            height: 420px;
+            top: 40%;
+            left: -220px;
+            background: rgba(185, 163, 154, 0.18);
+            animation: floatTwo 12s ease-in-out infinite;
+        }
+
+        .ambient-three {
+            width: 330px;
+            height: 330px;
+            bottom: -160px;
+            right: 15%;
+            background: rgba(58, 37, 34, 0.07);
+            animation: floatThree 11s ease-in-out infinite;
+        }
+
+        @keyframes floatOne {
+            0%, 100% {
+                transform: translate(0, 0);
+            }
+
+            50% {
+                transform: translate(-25px, 30px);
+            }
+        }
+
+        @keyframes floatTwo {
+            0%, 100% {
+                transform: translate(0, 0);
+            }
+
+            50% {
+                transform: translate(25px, -30px);
+            }
+        }
+
+        @keyframes floatThree {
+            0%, 100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-25px);
+            }
+        }
+
+        /* =========================================================
+           HEADER
+           ========================================================= */
+
+        .stylist-header {
+            position: relative;
+            z-index: 5;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 26px 55px;
+            border-bottom: 1px solid rgba(58, 37, 34, 0.12);
+            background: rgba(247, 240, 232, 0.86);
+            backdrop-filter: blur(14px);
+        }
+
+        .logo {
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 29px;
+            color: #3a2522;
+            letter-spacing: -0.8px;
+        }
+
+        .logo span {
+            color: #b77777;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+        }
+
+        .header-label {
+            font-size: 8px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: #947b71;
+        }
+
+        .dashboard-link {
+            text-decoration: none;
+            color: #3a2522;
+            padding: 10px 18px;
+            border: 1px solid #3a2522;
+            border-radius: 30px;
+            font-size: 8px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            transition:
+                background 0.25s ease,
+                color 0.25s ease,
+                transform 0.25s ease;
+        }
+
+        .dashboard-link:hover {
+            background: #3a2522;
+            color: #fff8ef;
+            transform: translateY(-2px);
+        }
+
+        /* =========================================================
+           HERO
+           ========================================================= */
+
+        .stylist-hero {
+            position: relative;
+            z-index: 1;
+            min-height: 470px;
+            padding: 90px 8vw 80px;
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 70px;
+            align-items: center;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #2b211e 0%,
+                    #3a2522 52%,
+                    #513936 100%
+                );
+
+            color: #fff8ef;
+            overflow: hidden;
+        }
+
+        .stylist-hero::before {
+            content: "";
+            position: absolute;
+            width: 430px;
+            height: 430px;
+            border-radius: 50%;
+            right: -130px;
+            top: -210px;
+            background: rgba(201, 154, 154, 0.15);
+            filter: blur(10px);
+        }
+
+        .stylist-hero::after {
+            content: "";
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            left: 43%;
+            bottom: -210px;
+            background: rgba(233, 221, 210, 0.08);
+            filter: blur(7px);
+        }
+
+        .hero-copy {
+            position: relative;
+            z-index: 2;
+            animation: heroReveal 0.9s ease forwards;
+        }
+
+        @keyframes heroReveal {
+            from {
+                opacity: 0;
+                transform: translateY(25px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-eyebrow {
+            font-size: 8px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: #c99a9a;
+            margin-bottom: 22px;
+        }
+
+        .hero-copy h1 {
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: clamp(56px, 7vw, 94px);
+            line-height: 0.9;
+            font-weight: 400;
+            letter-spacing: -4px;
+        }
+
+        .hero-copy h1 span {
+            color: #c99a9a;
+        }
+
+        .hero-subtext {
+            max-width: 580px;
+            margin-top: 28px;
+            color: rgba(255, 248, 239, 0.68);
+            font-size: 13px;
+            line-height: 1.9;
+        }
+
+        /* =========================================================
+           HERO STYLE ORBIT
+           ========================================================= */
+
+        .style-orbit {
+            position: relative;
+            z-index: 2;
+            width: 350px;
+            height: 350px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: orbitReveal 1s 0.15s ease both;
+        }
+
+        @keyframes orbitReveal {
+            from {
+                opacity: 0;
+                transform: scale(0.85);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .orbit-ring {
+            position: absolute;
+            width: 285px;
+            height: 285px;
+            border: 1px solid rgba(255, 248, 239, 0.20);
+            border-radius: 50%;
+            animation: orbitSpin 18s linear infinite;
+        }
+
+        .orbit-ring::before,
+        .orbit-ring::after {
+            content: "";
+            position: absolute;
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #c99a9a;
+        }
+
+        .orbit-ring::before {
+            top: 18px;
+            left: 45px;
+        }
+
+        .orbit-ring::after {
+            bottom: 18px;
+            right: 45px;
+        }
+
+        @keyframes orbitSpin {
+            from {
+                transform: rotate(0deg);
+            }
+
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .orbit-core {
+            width: 190px;
+            height: 190px;
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+
+            background:
+                linear-gradient(
+                    145deg,
+                    #f7f0e8,
+                    #e8dcd2
+                );
+
+            color: #3a2522;
+
+            box-shadow:
+                0 25px 65px rgba(0, 0, 0, 0.22);
+        }
+
+        .orbit-core small {
+            font-size: 7px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: #947b71;
+            margin-bottom: 8px;
+        }
+
+        .orbit-core strong {
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 31px;
+            font-weight: 400;
+        }
+
+        .orbit-core span {
+            margin-top: 8px;
+            font-size: 8px;
+            color: #806f68;
+            letter-spacing: 1px;
+        }
+
+        /* =========================================================
+           MAIN WORKSPACE
+           ========================================================= */
+
+        .workspace {
+            position: relative;
+            z-index: 2;
+            max-width: 1350px;
+            margin: -35px auto 0;
+            padding: 0 35px 90px;
+        }
+
+        .workspace-card {
+            background: #f7f0e8;
+            border-radius: 26px;
+            border: 1px solid rgba(58, 37, 34, 0.10);
+
+            box-shadow:
+                0 30px 80px rgba(58, 37, 34, 0.11);
+
+            overflow: hidden;
+        }
+
+        .workspace-inner {
+            display: grid;
+            grid-template-columns: 0.75fr 1.25fr;
+        }
+
+        /* =========================================================
+           STYLE DNA
+           ========================================================= */
+
+        .style-dna {
+            padding: 42px;
+
+            background:
+                linear-gradient(
+                    160deg,
+                    #e9ddd2,
+                    #dfd0c4
+                );
+
+            border-right:
+                1px solid rgba(58, 37, 34, 0.10);
+        }
+
+        .section-mini-label {
+            font-size: 8px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: #947b71;
+            margin-bottom: 10px;
+        }
+
+        .style-dna h2 {
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 34px;
+            font-weight: 400;
+            line-height: 1;
+            margin-bottom: 30px;
+        }
+
+        .dna-items {
+            display: grid;
+            gap: 0;
+        }
+
+        .dna-item {
+            padding: 16px 0;
+            border-bottom:
+                1px solid rgba(58, 37, 34, 0.10);
+        }
+
+        .dna-item small {
+            display: block;
+            font-size: 7px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: #947b71;
+            margin-bottom: 6px;
+        }
+
+        .dna-item strong {
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 19px;
+            font-weight: 400;
+            color: #3a2522;
+        }
+
+        .dna-note {
+            margin-top: 26px;
+            padding: 17px;
+            background: rgba(255, 248, 239, 0.42);
+            border-radius: 12px;
+            color: #76645e;
+            font-size: 9px;
+            line-height: 1.7;
+        }
+
+        /* =========================================================
+           STYLING CONSULTATION
+           ========================================================= */
+
+        .consultation {
+            padding: 42px;
+        }
+
+        .consultation-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .consultation h2 {
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 39px;
+            font-weight: 400;
+            line-height: 1;
+        }
+
+        .consultation-head p {
+            margin-top: 9px;
+            color: #806f68;
+            font-size: 10px;
+            line-height: 1.6;
+        }
+
+        .step-pill {
+            flex-shrink: 0;
+            padding: 8px 12px;
+            border-radius: 30px;
+            background: #eadbd4;
+            color: #67483d;
+            font-size: 7px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        /* =========================================================
+           CHOICE BLOCKS
+           ========================================================= */
+
+        .choice-block {
+            margin-top: 28px;
+        }
+
+        .choice-title {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 11px;
+        }
+
+        .choice-title label {
+            font-size: 8px;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            color: #67483d;
+        }
+
+        .choice-title span {
+            font-size: 7px;
+            color: #a18b81;
+        }
+
+        .choices {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 9px;
+        }
+
+        .choice {
+            border:
+                1px solid rgba(58, 37, 34, 0.14);
+
+            background: #fffaf4;
+            color: #4a3732;
+            padding: 12px 17px;
+            border-radius: 30px;
+            font-size: 9px;
+            cursor: pointer;
+        transition:
+            background 0.25s ease,
+            color 0.25s ease,
+            border 0.25s ease,
+            transform 0.25s ease;
+}
+
+
+        .choice:hover {
+            transform: translateY(-2px);
+            border-color: #947b71;
+        }
+
+        .choice.active {
+            background: #3a2522;
+            color: #fff8ef; 
+            border-color: #3a2522;
+            transform: translateY(-2px);
+        }
+
+
+        
+
+        .logout-button {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 12px 28px;
+            border: 1px solid #b77777;
+            border-radius: 30px;
+            color: #8f5f5f;
+            text-decoration: none;
+            font-size: 12px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            transition: all 0.25s ease;
+        }
+
+        .logout-button:hover {
+            background: #b77777;
+            color: #fff8ef;
+        }
+
+
+        /* =========================================================
+           TEXT REQUEST
+           ========================================================= */
+
+        .request-area {
+            margin-top: 30px;
+        }
+
+        .request-box {
+            position: relative;
+        }
+
+        .request-box textarea {
+            width: 100%;
+            min-height: 120px;
+            resize: vertical;
+
+            border:
+                1px solid rgba(58, 37, 34, 0.14);
+
+            border-radius: 15px;
+            padding: 18px 19px 40px;
+
+            background: #fffaf4;
+            color: #3a2522;
+
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 12px;
+            line-height: 1.7;
+
+            outline: none;
+
+            transition:
+                border 0.25s ease,
+                box-shadow 0.25s ease;
+        }
+
+        .request-box textarea:focus {
+            border-color: #947b71;
+
+            box-shadow:
+                0 0 0 4px rgba(185, 163, 154, 0.12);
+        }
+
+        .request-hint {
+            position: absolute;
+            right: 15px;
+            bottom: 12px;
+
+            font-size: 7px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: #a18b81;
+        }
+
+        /* =========================================================
+           GENERATE
+           ========================================================= */
+
+        .generate-row {
+            margin-top: 25px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .generate-note {
+            max-width: 300px;
+            color: #947b71;
+            font-size: 8px;
+            line-height: 1.7;
+        }
+
+        .generate-button {
+            border: none;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #3a2522,
+                    #5a3c35
+                );
+
+            color: #fff8ef;
+            padding: 16px 27px;
+            border-radius: 30px;
+
+            font-size: 8px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+
+            cursor: pointer;
+
+            box-shadow:
+                0 12px 25px rgba(58, 37, 34, 0.15);
+
+            transition:
+                transform 0.25s ease,
+                box-shadow 0.25s ease;
+        }
+
+        .generate-button:hover {
+            transform: translateY(-3px);
+
+            box-shadow:
+                0 18px 35px rgba(58, 37, 34, 0.20);
+        }
+
+        /* =========================================================
+           RECOMMENDATIONS PREVIEW
+           ========================================================= */
+
+        .preview-section {
+            margin-top: 70px;
+        }
+
+        .preview-heading {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 20px;
+            margin-bottom: 24px;
+        }
+
+        .preview-heading h2 {
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 42px;
+            font-weight: 400;
+            line-height: 1;
+        }
+
+        .preview-heading p {
+            color: #806f68;
+            font-size: 9px;
+            max-width: 280px;
+            line-height: 1.7;
+        }
+
+        .look-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 14px;
+        }
+
+        .look-card {
+            position: relative;
+            min-height: 520px;
+            overflow: hidden;
+            border-radius: 17px;
+            background: #3a2522;
+            isolation: isolate;
+
+            display: flex;
+            flex-direction: column;
+
+            transition:
+                transform 0.35s ease,
+                box-shadow 0.35s ease;
+        }
+
+        .look-card::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+
+            background:
+                linear-gradient(
+                    transparent 40%,
+                    rgba(25, 18, 16, 0.88)
+                );
+
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .look-card:hover {
+            transform: translateY(-7px);
+
+            box-shadow:
+                0 22px 45px rgba(58, 37, 34, 0.18);
+        }
+
+        .look-number {
+            position: absolute;
+            z-index: 2;
+            top: 17px;
+            left: 17px;
+
+            width: 32px;
+            height: 32px;
+
+            border-radius: 50%;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            background:
+                rgba(255, 248, 239, 0.13);
+
+            border:
+                1px solid rgba(255, 248, 239, 0.22);
+
+            color: #fff8ef;
+            font-size: 8px;
+
+            backdrop-filter: blur(8px);
+        }
+
+        /* =========================================================
+           GENERATED OUTFIT BOARD
+           ========================================================= */
+
+        .look-visual {
+            background: #3a2522;
+            padding: 14px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .look-label {
+            font-size: 7px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: rgba(255, 248, 239, 0.55);
+            margin-bottom: 10px;
+        }
+
+        .outfit-board {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            grid-template-rows: 170px 95px;
+            gap: 7px;
+            height: 272px;
+        }
+
+        .outfit-item {
+            position: relative;
+            overflow: hidden;
+            background: #f5eee7;
+            border-radius: 3px;
+        }
+
+        .outfit-item img {
+            width: 100%;
+            height: 100%;
+            display: block;
+            object-fit: cover;
+            object-position: center;
+
+            transition:
+                transform 0.45s ease;
+        }
+
+        .outfit-item:hover img {
+            transform: scale(1.04);
+        }
+
+        .outfit-item span {
+            position: absolute;
+            left: 7px;
+            bottom: 7px;
+
+            padding: 4px 7px;
+
+            background:
+                rgba(58, 37, 34, 0.82);
+
+            color: #fff8ef;
+            font-size: 6px;
+            letter-spacing: 1.2px;
+            border-radius: 10px;
+        }
+
+        /* TOP */
+
+        .outfit-top {
+            grid-column: 1 / 2;
+            grid-row: 1 / 2;
+        }
+
+        /* BOTTOM */
+
+        .outfit-bottom {
+            grid-column: 2 / 3;
+            grid-row: 1 / 2;
+        }
+
+        /* ONE PIECE / TRADITIONAL */
+
+        .outfit-main {
+            grid-column: 1 / 3;
+            grid-row: 1 / 2;
+        }
+
+        /* SHOES */
+
+        .outfit-shoes {
+            grid-column: 1 / 2;
+            grid-row: 2 / 3;
+        }
+
+        /* ACCESSORY */
+
+        .outfit-accessory {
+            grid-column: 2 / 3;
+            grid-row: 2 / 3;
+        }
+
+        .accessory-stack {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 4px;
+            padding: 4px;
+        }
+
+        .accessory-stack img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            background: #f5eee7;
+        }
+
+        /* =========================================================
+           LOOK CONTENT
+           ========================================================= */
+
+        .look-content {
+            padding: 18px 18px 16px;
+            background: #3a2522;
+            position: relative;
+            z-index: 2;
+        }
+
+        .look-content small {
+            display: block;
+            font-size: 7px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: rgba(255, 248, 239, 0.55);
+            margin-bottom: 6px;
+        }
+
+        .look-content h3 {
+            margin: 0 0 7px;
+
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 23px;
+            font-weight: 400;
+            color: #fff8ef;
+        }
+
+        .look-outfit-name {
+            margin: 0 0 13px;
+            color: rgba(255, 248, 239, 0.75);
+            font-size: 9px;
+            line-height: 1.6;
+        }
+
+        /* =========================================================
+           LOOK DETAILS
+           ========================================================= */
+
+        .look-details {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            margin-bottom: 13px;
+        }
+
+        .look-details div {
+            padding: 9px;
+
+            border:
+                1px solid rgba(255, 248, 239, 0.13);
+
+            border-radius: 5px;
+        }
+
+        .look-details span {
+            display: block;
+            font-size: 6px;
+            letter-spacing: 1.1px;
+            color: rgba(255, 248, 239, 0.42);
+            margin-bottom: 5px;
+        }
+
+        .look-details strong {
+            display: block;
+            font-family: Arial, sans-serif;
+            font-size: 8px;
+            line-height: 1.4;
+            color: #fff8ef;
+        }
+
+        /* =========================================================
+           WHY THIS LOOK
+           ========================================================= */
+
+        .why-look {
+            margin: 0;
+            color: rgba(255, 248, 239, 0.58);
+            font-size: 8px;
+            line-height: 1.6;
+        }
+
+        /* =========================================================
+           ACTIONS
+           ========================================================= */
+
+        .look-actions {
+            display: flex;
+            gap: 7px;
+            margin-top: 14px;
+        }
+
+        .look-actions button {
+            border:
+                1px solid rgba(255, 248, 239, 0.25);
+
+            background:
+                rgba(255, 248, 239, 0.08);
+
+            color: #fff8ef;
+
+            padding: 8px 11px;
+            border-radius: 20px;
+
+            font-size: 6px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+
+            cursor: pointer;
+
+            backdrop-filter: blur(8px);
+
+            transition:
+                background 0.25s ease,
+                transform 0.25s ease;
+        }
+
+        .look-actions button:hover {
+            background:
+                rgba(255, 248, 239, 0.17);
+
+            transform: translateY(-2px);
+        }
+
+        /* =========================================================
+           PERSONAL NOTE
+           ========================================================= */
+
+        .personal-note-section {
+            margin-top: 55px;
+            padding: 28px;
+
+            border-radius: 18px;
+
+            background: #3a2522;
+            color: #fff8ef;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 25px;
+        }
+
+        .personal-note-section small {
+            display: block;
+            font-size: 7px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: rgba(255, 248, 239, 0.50);
+            margin-bottom: 8px;
+        }
+
+        .personal-note-section strong {
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 25px;
+            font-weight: 400;
+        }
+
+        .personal-note-section a {
+            flex-shrink: 0;
+            text-decoration: none;
+
+            color: #3a2522;
+            background: #f7f0e8;
+
+            padding: 12px 18px;
+            border-radius: 30px;
+
+            font-size: 7px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        /* =========================================================
+           EMPTY LOOK PLACEHOLDER
+           ========================================================= */
+
+        .look-placeholder {
+            height: 272px;
+
+            background:
+                linear-gradient(
+                    145deg,
+                    #4b322d,
+                    #302320
+                );
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            text-align: center;
+
+            color: rgba(255, 248, 239, 0.45);
+
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 20px;
+        }
+
+        .look-placeholder span {
+            display: block;
+            margin-top: 8px;
+
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 7px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+
+            color: rgba(255, 248, 239, 0.32);
+        }
+
+        /* =========================================================
+           FADE-IN
+           ========================================================= */
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(25px);
+            animation: revealUp 0.8s ease forwards;
+        }
+
+        .delay-1 {
+            animation-delay: 0.12s;
+        }
+
+        .delay-2 {
+            animation-delay: 0.24s;
+        }
+
+        .delay-3 {
+            animation-delay: 0.36s;
+        }
+
+        @keyframes revealUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* =========================================================
+           RESPONSIVE
+           ========================================================= */
+
+        @media (max-width: 1050px) {
+
+            .stylist-hero {
+                grid-template-columns: 1fr;
+                text-align: center;
+                padding-top: 70px;
+            }
+
+            .hero-subtext {
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .style-orbit {
+                margin-top: 10px;
+            }
+
+            .workspace-inner {
+                grid-template-columns: 1fr;
+            }
+
+            .style-dna {
+                border-right: none;
+                border-bottom:
+                    1px solid rgba(58, 37, 34, 0.10);
+            }
+
+            .look-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 700px) {
+
+            .stylist-header {
+                padding: 20px 22px;
+            }
+
+            .header-label {
+                display: none;
+            }
+
+            .stylist-hero {
+                padding: 65px 24px 70px;
+            }
+
+            .workspace {
+                padding: 0 15px 60px;
+            }
+
+            .style-dna,
+            .consultation {
+                padding: 26px 22px;
+            }
+
+            .consultation-head {
+                flex-direction: column;
+            }
+
+            .generate-row {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .generate-button {
+                width: 100%;
+            }
+
+            .look-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .personal-note-section {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .personal-note-section a {
+                width: 100%;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="stylist-page">
+
+    <div class="ambient-one"></div>
+    <div class="ambient-two"></div>
+    <div class="ambient-three"></div>
+
+    <!-- =========================================================
+         HEADER
+         ========================================================= -->
+
+    <header class="stylist-header">
+
+        <div class="logo">
+            Style<span>Sphere</span>
+        </div>
+
+        <div class="header-right">
+
+            <div class="header-label">
+                AI personal stylist
+            </div>
+
+            <a
+                href="{{ url_for('dashboard') }}"
+                class="dashboard-link"
+            >
+                ← Dashboard
+            </a>
+
+        </div>
+
+    </header>
+
+    <!-- =========================================================
+         HERO
+         ========================================================= -->
+
+    <section class="stylist-hero">
+
+        <div class="hero-copy">
+
+            <p class="hero-eyebrow">
+                StyleSphere · AI Personal Stylist
+            </p>
+
+            <h1>
+                Tell me what<br>
+                you <span>need.</span>
+            </h1>
+
+            <p class="hero-subtext">
+                Your style profile gives StyleSphere a starting point.
+                Tell your stylist where you're going, how you want
+                to feel and what you're looking for.
+            </p>
+
+        </div>
+
+        <div class="style-orbit">
+
+            <div class="orbit-ring"></div>
+
+            <div class="orbit-core">
+
+                <small>
+                    Styling
+                </small>
+
+                <strong>
+                    For You
+                </strong>
+
+                <span>
+                    based on your style DNA
+                </span>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- =========================================================
+         WORKSPACE
+         ========================================================= -->
+
+    <main class="workspace">
+
+        <div class="workspace-card">
+
+            <div class="workspace-inner">
+
+                <!-- =================================================
+                     STYLE DNA
+                     ================================================= -->
+
+                <aside class="style-dna reveal">
+
+                    <p class="section-mini-label">
+                        Your Style DNA
+                    </p>
+
+                    <h2>
+                        I already<br>
+                        know you.
+                    </h2>
+
+                    <div class="dna-items">
+
+                        <div class="dna-item">
+
+                            <small>
+                                Gender
+                            </small>
+
+                            <strong>
+                                {{ profile["gender"] }}
+                            </strong>
+
+                        </div>
+
+                        <div class="dna-item">
+
+                            <small>
+                                Body Shape
+                            </small>
+
+                            <strong>
+                                {{ profile["body_type"] }}
+                            </strong>
+
+                        </div>
+
+                        <div class="dna-item">
+
+                            <small>
+                                Preferred Fit
+                            </small>
+
+                            <strong>
+                                {{ profile["preferred_fit"] }}
+                            </strong>
+
+                        </div>
+
+                        <div class="dna-item">
+
+                            <small>
+                                Favourite Colours
+                            </small>
+
+                            <strong>
+                                {{ profile["favourite_colours"] }}
+                            </strong>
+
+                        </div>
+
+                        <div class="dna-item">
+
+                            <small>
+                                Preferred Style
+                            </small>
+
+                            <strong>
+                                {{ profile["preferred_styles"] }}
+                            </strong>
+
+                        </div>
+
+                        <div class="dna-item">
+
+                            <small>
+                                Your Budget
+                            </small>
+
+                            <strong>
+                                ₹{{ profile["budget"] }}
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+                    <div class="dna-note">
+                        Your saved profile will be considered
+                        while building your recommendations.
+                    </div>
+
+                </aside>
+
+                <!-- =================================================
+                     CONSULTATION
+                     ================================================= -->
+
+                <form
+                    method="POST"
+                    class="consultation reveal delay-1"
+                >
+
+                    <input
+                        type="hidden"
+                        name="occasion"
+                        id="occasionInput"
+                    >
+
+                    <input
+                        type="hidden"
+                        name="mood"
+                        id="moodInput"
+                    >
+
+                    <div class="consultation-head">
+
+                        <div>
+
+                            <p class="section-mini-label">
+                                Style Consultation
+                            </p>
+
+                            <h2>
+                                Let's create<br>
+                                your look.
+                            </h2>
+
+                            <p>
+                                Give your stylist a little context.
+                            </p>
+
+                        </div>
+
+                        <div class="step-pill">
+                            Step 01 · Tell me
+                        </div>
+
+                    </div>
+
+                    <!-- OCCASION -->
+
+                    <div class="choice-block">
+
+                        <div class="choice-title">
+
+                            <label>
+                                Where are you going?
+                            </label>
+
+                            <span>
+                                Choose one
+                            </span>
+
+                        </div>
+
+                        <div class="choices">
+
+                            <button
+                                type="button"
+                                class="choice"
+                                data-group="occasion"
+                                data-value="Casual"
+                            >
+                                Casual
+                            </button>
+
+                            <button
+                                type="button"
+                                class="choice"
+                                data-group="occasion"
+                                data-value="College"
+                            >
+                                College
+                            </button>
+
+                            <button
+                                type="button"
+                                class="choice"
+                                data-group="occasion"
+                                data-value="Party"
+                            >
+                                Party
+                            </button>
+
+                            <button
+                                type="button"
+                                class="choice"
+                                data-group="occasion"
+                                data-value="Wedding"
+                            >
+                                Wedding
+                            </button>
+
+                            <button
+                                type="button"
+                                class="choice"
+                                data-group="occasion"
+                                data-value="Festival"
+                            >
+                                Festival
+                            </button>
+
+                            <button
+                                type="button"
+                                class="choice"
+                                data-group="occasion"
+                                data-value="Formal"
+                            >
+                                Formal
+                            </button>
+
+                            <button
+                                type="button"
+                                class="choice"
+                                data-group="occasion"
+                                data-value="Date"
+                            >
+                                Date
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                    <!-- MOOD -->
+
+                    <div class="choice-block">
+
+                        <div class="choice-title">
+
+                            <label>
+                                How do you want to feel?
+                            </label>
+
+                            <span>
+                                Choose one
+                            </span>
+
+                        </div>
+
+                        <div class="choices">
+
+                            <button
+                                type="button"
+                                class="choice"
+                                data-group="mood"
+                                data-value="Trendy"
+                            >
+                                Trendy
+                            </button>
+
+                            <button
+                                type="button"
+                                class="choice"
+                                data-group="mood"
+                                data-value="Elegant"
+                            >
+                                Elegant
+                            </button>
+
+                            <button
+                                type="button"
+                                class="choice"
+                                data-group="mood"
+                                data-value="Minimal"
+                            >
+                                Minimal
+                            </button>
+
+                            <button
+                                type="button"
+                                class="choice"
+                                data-group="mood"
+                                data-value="Comfortable"
+                            >
+                                Comfortable
+                            </button>
+
+                            <button
+                                type="button"
+                                class="choice"
+                                data-group="mood"
+                                data-value="Bold"
+                            >
+                                Bold
+                            </button>
+
+                            <button
+                                type="button"
+                                class="choice"
+                                data-group="mood"
+                                data-value="Effortless"
+                            >
+                                Effortless
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                    <!-- REQUEST -->
+
+                    <div class="request-area">
+
+                        <div class="choice-title">
+
+                            <label>
+                                Tell your stylist more
+                            </label>
+
+                            <span>
+                                Optional
+                            </span>
+
+                        </div>
+
+                        <div class="request-box">
+
+                            <textarea
+                                id="stylistRequest"
+                                name="request_text"
+                                placeholder="Try: I want a trendy college outfit with baggy jeans, but I also want to see skirt options..."
+                            ></textarea>
+
+                            <span class="request-hint">
+                                Your words matter
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                    <!-- GENERATE -->
+
+                    <div class="generate-row">
+
+                        <p class="generate-note">
+                            StyleSphere will combine this request
+                            with your saved Style DNA to create
+                            multiple looks for you.
+                        </p>
+
+                        <button
+                            type="submit"
+                            class="generate-button"
+                        >
+                            Create My Looks →
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+        <!-- =====================================================
+             RECOMMENDATION PREVIEW
+             ===================================================== -->
+
+        <section class="preview-section reveal delay-2">
+
+            <div class="preview-heading">
+
+                <div>
+
+                    <p class="section-mini-label">
+                        Your Style Options
+                    </p>
+
+                    <h2>
+                        Not one look.<br>
+                        Your choices.
+                    </h2>
+
+                </div>
+
+                <p>
+                    StyleSphere can give you different
+                    interpretations of the same request so
+                    you can choose the one that feels most like you.
+                </p>
+
+            </div>
+
+            <div class="look-grid">
+
+                {% if looks %}
+
+                    {% for look in looks %}
+
+                    <article class="look-card">
+
+                        <div class="look-number">
+                            0{{ loop.index }}
+                        </div>
+
+                        <div class="look-visual">
+
+                            <div class="look-label">
+                                STYLESPHERE · LOOK {{ loop.index }}
+                            </div>
+
+                            <div class="outfit-board">
+
+                                <!-- ONE PIECE -->
+
+                                {% if look["one_piece_image"] %}
+
+                                    <div class="outfit-item outfit-main">
+
+                                        <img
+                                            src="{{ url_for('static', filename='images/' + look['one_piece_image']) }}"
+                                            alt="One Piece"
+                                        >
+
+                                        <span>
+                                            ONE-PIECE
+                                        </span>
+
+                                    </div>
+
+                                <!-- TRADITIONAL -->
+
+                                {% elif look["traditional_dress_image"] %}
+
+                                    <div class="outfit-item outfit-main">
+
+                                        <img
+                                            src="{{ url_for('static', filename='images/' + look['traditional_dress_image']) }}"
+                                            alt="Traditional Dress"
+                                        >
+
+                                        <span>
+                                            TRADITIONAL DRESS
+                                        </span>
+
+                                    </div>
+
+                                <!-- TOP + BOTTOM -->
+
+                                {% else %}
+
+                                    {% if look["top_image"] %}
+
+                                        <div class="outfit-item outfit-top">
+
+                                            <img
+                                                src="{{ url_for('static', filename='images/' + look['top_image']) }}"
+                                                alt="Top"
+                                            >
+
+                                            <span>
+                                                TOP
+                                            </span>
+
+                                        </div>
+
+                                    {% endif %}
+
+                                    {% if look["bottom_image"] %}
+
+                                        <div class="outfit-item outfit-bottom">
+
+                                            <img
+                                                src="{{ url_for('static', filename='images/' + look['bottom_image']) }}"
+                                                alt="Bottom"
+                                            >
+
+                                            <span>
+                                                BOTTOM
+                                            </span>
+
+                                        </div>
+
+                                    {% endif %}
+
+                                {% endif %}
+
+                                <!-- SHOES -->
+
+                                {% if look["shoes_image"] %}
+
+                                    <div class="outfit-item outfit-shoes">
+
+                                        <img
+                                            src="{{ url_for('static', filename='images/' + look['shoes_image']) }}"
+                                            alt="Shoes"
+                                        >
+
+                                        <span>
+                                            SHOES
+                                        </span>
+
+                                    </div>
+
+                                {% endif %}
+
+                                <!-- ACCESSORIES -->
+
+                                {% if look["accessory_images"] is defined and look["accessory_images"] %}
+
+                                    <div class="outfit-item outfit-accessory accessory-stack">
+
+                                        {% for accessory_image in look["accessory_images"] %}
+
+                                            <img
+                                                src="{{ url_for('static', filename='images/' + accessory_image) }}"
+                                                alt="Accessory"
+                                            >
+
+                                        {% endfor %}
+
+                                        <span>
+                                            ACCESSORIES
+                                        </span>
+
+                                    </div>
+
+                                {% elif look["accessory_image"] is defined and look["accessory_image"] %}
+
+                                    <div class="outfit-item outfit-accessory">
+
+                                        <img
+                                            src="{{ url_for('static', filename='images/' + look['accessory_image']) }}"
+                                            alt="Accessory"
+                                        >
+
+                                        <span>
+                                            ACCESSORY
+                                        </span>
+
+                                    </div>
+
+                                {% endif %}
+
+                            </div>
+
+                        </div>
+
+                        <!-- LOOK CONTENT -->
+
+                        <div class="look-content">
+
+                            <small>
+                                PERSONALISED LOOK {{ loop.index }}
+                            </small>
+
+                            <h3>
+                                {{ look["title"] }}
+                            </h3>
+
+                            <p class="look-outfit-name">
+                                {{ look["outfit"] }}
+                            </p>
+
+                            <div class="look-details">
+
+                                <div>
+
+                                    <span>
+                                        FOOTWEAR
+                                    </span>
+
+                                    <strong>
+                                        {{ look["footwear"] }}
+                                    </strong>
+
+                                </div>
+
+                                <div>
+
+                                    <span>
+                                        ACCESSORIES
+                                    </span>
+
+                                    <strong>
+                                        {{ look["accessories"] }}
+                                    </strong>
+
+                                </div>
+
+                                <div>
+
+                                    <span>
+                                        ESTIMATED BUDGET
+                                    </span>
+
+                                    <strong>
+                                        {{ look["estimated_budget"] }}
+                                    </strong>
+
+                                </div>
+
+                            </div>
+
+                            <p class="why-look">
+                                {{ look["why_it_suits_you"] }}
+                            </p>
+
+                            <div class="look-actions">
+
+                                <button
+                                    type="button"
+                                    onclick="viewThisLook({{ loop.index0 }})"
+                                >
+                                    VIEW THIS LOOK
+                                </button>
+
+                                <button
+                                    type="button"
+                                    onclick="tryAnother()"
+                                >
+                                    TRY ANOTHER
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                    </article>
+
+                    {% endfor %}
+
+                {% else %}
+
+                    {% for number in range(1, 5) %}
+
+                    <article class="look-card">
+
+                        <div class="look-number">
+                            0{{ number }}
+                        </div>
+
+                        <div class="look-placeholder">
+
+                            <div>
+
+                                Look {{ number }}
+
+                                <span>
+                                    waiting for your brief
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                        <div class="look-content">
+
+                            <small>
+                                StyleSphere
+                            </small>
+
+                            <strong>
+                                Your personalized look
+                            </strong>
+
+                            <p>
+                                Choose an occasion and mood above,
+                                then create your looks.
+                            </p>
+
+                        </div>
+
+                    </article>
+
+                    {% endfor %}
+
+                {% endif %}
+
+            </div>
+
+            <!-- PERSONAL NOTE -->
+
+            <section class="personal-note-section">
+
+                <div>
+
+                    <small>
+                        The StyleSphere approach
+                    </small>
+
+                    <strong>
+                        Find a look that feels like you.
+                    </strong>
+
+                </div>
+
+                <a href="{{ url_for('style_profile') }}">
+                    Update Style Profile
+                </a>
+                <a href="{{ url_for('logout') }}" class="logout-button">
+                    Logout
+                </a>
+
+            </section>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script>
+
+    /* =========================================================
+       CHOICE SELECTION
+       ========================================================= */
+
+    const selectedChoices = {
+        occasion: "",
+        mood: ""
+    };
+
+    document
+        .querySelectorAll(".choice")
+        .forEach(function (button) {
+
+            button.addEventListener(
+                "click",
+                function () {
+
+                    const group = this.dataset.group;
+
+                    document
+                        .querySelectorAll(
+                            '.choice[data-group="' + group + '"]'
+                        )
+                        .forEach(function (item) {
+
+                            item.classList.remove("active");
+
+                        });
+
+                    this.classList.add("active");
+
+                    selectedChoices[group] =
+                        this.dataset.value;
+
+                    if (group === "occasion") {
+
+                        document.getElementById(
+                            "occasionInput"
+                        ).value = this.dataset.value;
+
+                    }
+
+                    if (group === "mood") {
+
+                        document.getElementById(
+                            "moodInput"
+                        ).value = this.dataset.value;
+
+                    }
+
+                }
+            );
+
+        });
+
+    /* =========================================================
+       TRY ANOTHER
+       ========================================================= */
+
+    function tryAnother() {
+
+        alert(
+            "A fresh alternative look will be generated here."
+        );
+
+    }
+
+    /* =========================================================
+       VIEW THIS LOOK
+       ========================================================= */
+
+    function viewThisLook(index) {
+
+    const looks =
+        {{ looks | default([], true) | tojson }};
+
+    const look = looks[index];
+
+    if (!look) {
+        return;
+    }
+
+    sessionStorage.setItem(
+        "stylesphereLooks",
+        JSON.stringify(looks)
+    );
+
+    window.location.href =
+        "{{ url_for('look_details') }}" +
+        "?index=" +
+        index;
+
+
+    }
+</script>
+
+</body>
+</html>

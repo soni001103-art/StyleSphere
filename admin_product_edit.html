@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Edit Product | StyleSphere Admin</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: #f7f1ea;
+            color: #3a2924;
+            font-family: Arial, sans-serif;
+        }
+
+        .sidebar {
+            position: fixed;
+            left: 0;
+            top: 0;
+            width: 250px;
+            height: 100vh;
+            background: #3a2924;
+            color: white;
+            padding: 35px 25px;
+        }
+
+        .logo {
+            font-family: Georgia, serif;
+            font-size: 30px;
+            margin-bottom: 55px;
+        }
+
+        .admin-label {
+            font-size: 10px;
+            letter-spacing: 2px;
+            color: #cdb9ad;
+            margin-bottom: 8px;
+        }
+
+        .admin-name {
+            font-family: Georgia, serif;
+            font-size: 18px;
+            margin-bottom: 45px;
+        }
+
+        .nav-item {
+            display: block;
+            padding: 14px 12px;
+            margin-bottom: 7px;
+            color: #e7dcd5;
+            text-decoration: none;
+            border-radius: 8px;
+            font-size: 13px;
+        }
+
+        .nav-item:hover,
+        .nav-item.active {
+            background: #594138;
+            color: white;
+        }
+
+        .back {
+            position: absolute;
+            bottom: 30px;
+            left: 25px;
+            color: #d8c8be;
+            text-decoration: none;
+            font-size: 12px;
+        }
+
+        .main {
+            margin-left: 250px;
+            padding: 45px 50px;
+            max-width: 1300px;
+        }
+
+        .section-label {
+            font-size: 11px;
+            letter-spacing: 2px;
+            color: #8b6b5c;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        h1 {
+            font-family: Georgia, serif;
+            font-size: 42px;
+            font-weight: normal;
+            margin: 0 0 30px;
+        }
+
+        .product-id {
+            color: #806c63;
+            font-size: 13px;
+            margin-top: -20px;
+            margin-bottom: 30px;
+        }
+
+        .form-card {
+            background: #fffaf5;
+            border: 1px solid #eaded5;
+            border-radius: 18px;
+            padding: 35px;
+        }
+
+        .form-section {
+            margin-bottom: 35px;
+        }
+
+        .form-section h2 {
+            font-family: Georgia, serif;
+            font-weight: normal;
+            font-size: 22px;
+            margin: 0 0 20px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px 22px;
+        }
+
+        .full {
+            grid-column: 1 / -1;
+        }
+
+        label {
+            display: block;
+            font-size: 12px;
+            margin-bottom: 7px;
+            color: #5c463d;
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 13px 14px;
+            border: 1px solid #dfd0c5;
+            border-radius: 9px;
+            background: #fffdfb;
+            color: #3a2924;
+            outline: none;
+            font-family: Arial, sans-serif;
+        }
+
+        input:focus,
+        select:focus {
+            border-color: #8b6b5c;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 12px;
+            margin-top: 10px;
+        }
+
+        .save-button {
+            border: none;
+            background: #3a2924;
+            color: white;
+            padding: 14px 28px;
+            border-radius: 9px;
+            cursor: pointer;
+            font-size: 12px;
+            letter-spacing: 1px;
+        }
+
+        .cancel-button {
+            text-decoration: none;
+            background: #eee2da;
+            color: #4c342b;
+            padding: 14px 28px;
+            border-radius: 9px;
+            font-size: 12px;
+            letter-spacing: 1px;
+        }
+
+        @media (max-width: 800px) {
+            .sidebar {
+                position: relative;
+                width: 100%;
+                height: auto;
+            }
+
+            .main {
+                margin-left: 0;
+                padding: 30px 20px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .full {
+                grid-column: auto;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<aside class="sidebar">
+
+    <div class="logo">
+        StyleSphere
+    </div>
+
+    <div class="admin-label">
+        Administrator
+    </div>
+
+    <div class="admin-name">
+        StyleSphere Admin
+    </div>
+
+    <a href="/admin-dashboard" class="nav-item">
+        Dashboard
+    </a>
+
+    <a href="/admin-products" class="nav-item active">
+        Products
+    </a>
+
+    <a href="#" class="nav-item">
+        Trending & New Arrivals
+    </a>
+
+    <a href="#" class="nav-item">
+        Analytics
+    </a>
+
+    <a href="#" class="nav-item">
+        Reviews
+    </a>
+
+    <a href="/admin-products" class="back">
+        ← Back to Products
+    </a>
+
+</aside>
+
+
+<main class="main">
+
+    <div class="section-label">
+        StyleSphere Administration
+    </div>
+
+    <h1>Edit Product</h1>
+
+    <div class="product-id">
+        Product ID: {{ product.item_id }}
+    </div>
+
+
+    <form
+        method="POST"
+        action="/admin-products/edit/{{ product.item_id }}"
+        class="form-card"
+    >
+
+        <div class="form-section">
+
+            <h2>Product Information</h2>
+
+            <div class="form-grid">
+
+                <div>
+                    <label>Gender</label>
+
+                    <select name="gender">
+                        <option value="Women"
+                            {% if product.gender == "Women" %}selected{% endif %}>
+                            Women
+                        </option>
+
+                        <option value="Men"
+                            {% if product.gender == "Men" %}selected{% endif %}>
+                            Men
+                        </option>
+
+                        <option value="Children"
+                            {% if product.gender == "Children" %}selected{% endif %}>
+                            Children
+                        </option>
+                    </select>
+                </div>
+
+
+                <div>
+                    <label>Product Type</label>
+
+                    <input
+                        type="text"
+                        name="item_type"
+                        value="{{ product.item_type or '' }}"
+                    >
+                </div>
+
+
+                <div class="full">
+                    <label>Product Name</label>
+
+                    <input
+                        type="text"
+                        name="name"
+                        value="{{ product.name or '' }}"
+                        required
+                    >
+                </div>
+
+
+                <div>
+                    <label>Style</label>
+
+                    <input
+                        type="text"
+                        name="style"
+                        value="{{ product.style or '' }}"
+                    >
+                </div>
+
+
+                <div>
+                    <label>Occasion</label>
+
+                    <input
+                        type="text"
+                        name="occasion"
+                        value="{{ product.occasion or '' }}"
+                    >
+                </div>
+
+
+                <div>
+                    <label>Mood</label>
+
+                    <input
+                        type="text"
+                        name="mood"
+                        value="{{ product.mood or '' }}"
+                    >
+                </div>
+
+
+                <div>
+                    <label>Body Type</label>
+
+                    <input
+                        type="text"
+                        name="body_type"
+                        value="{{ product.body_type or '' }}"
+                    >
+                </div>
+
+
+                <div>
+                    <label>Preferred Fit</label>
+
+                    <input
+                        type="text"
+                        name="preferred_fit"
+                        value="{{ product.preferred_fit or '' }}"
+                    >
+                </div>
+
+
+                <div>
+                    <label>Colour Family</label>
+
+                    <input
+                        type="text"
+                        name="colour_family"
+                        value="{{ product.colour_family or '' }}"
+                    >
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="form-section">
+
+            <h2>Pricing & Product Link</h2>
+
+            <div class="form-grid">
+
+                <div>
+                    <label>Budget</label>
+
+                    <input
+                        type="number"
+                        name="budget"
+                        step="0.01"
+                        value="{{ product.budget or '' }}"
+                    >
+                </div>
+
+
+                <div>
+                    <label>Product Price</label>
+
+                    <input
+                        type="number"
+                        name="item_price"
+                        step="0.01"
+                        value="{{ product.item_price or '' }}"
+                    >
+                </div>
+
+
+                <div class="full">
+                    <label>Image Path</label>
+
+                    <input
+                        type="text"
+                        name="image"
+                        value="{{ product.image or '' }}"
+                    >
+                </div>
+
+
+                <div class="full">
+                    <label>Shopping URL</label>
+
+                    <input
+                        type="url"
+                        name="shopping_url"
+                        value="{{ product.shopping_url or '' }}"
+                    >
+                </div>
+
+
+                <div>
+                    <label>Source Outfit ID</label>
+
+                    <input
+                        type="number"
+                        name="source_outfit_id"
+                        value="{{ product.source_outfit_id or '' }}"
+                    >
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="buttons">
+
+            <button
+                type="submit"
+                class="save-button">
+                SAVE CHANGES
+            </button>
+
+            <a
+                href="/admin-products"
+                class="cancel-button">
+                CANCEL
+            </a>
+
+        </div>
+
+    </form>
+
+</main>
+
+</body>
+</html>

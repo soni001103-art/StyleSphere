@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{{ item.name }} | StyleSphere</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f7f1ea;
+            color: #2f211d;
+            min-height: 100vh;
+        }
+
+        .page {
+            width: 92%;
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 35px 0 70px;
+        }
+
+
+        /* =========================
+           HEADER
+        ========================= */
+
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 45px;
+        }
+
+        .logo {
+            font-family: Georgia, serif;
+            font-size: 28px;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        .back-btn {
+            border: 1px solid #5b4037;
+            background: transparent;
+            color: #3a2924;
+            padding: 10px 18px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 13px;
+            transition: background 0.2s ease, color 0.2s ease;
+        }
+
+        .back-btn:hover {
+            background: #3a2924;
+            color: white;
+        }
+
+
+        /* =========================
+           PRODUCT SECTION
+        ========================= */
+
+        .product-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 55px;
+            align-items: start;
+        }
+
+
+        /* =========================
+           IMAGE
+        ========================= */
+
+        .image-card {
+            background: #fffaf5;
+            border-radius: 25px;
+            padding: 18px;
+            box-shadow: 0 15px 40px rgba(70, 45, 35, 0.08);
+        }
+
+        .product-image-wrapper {
+            width: 100%;
+            height: 570px;
+            background: #eee4da;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .product-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .image-placeholder {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #806c63;
+            font-size: 14px;
+        }
+
+
+        /* =========================
+           DETAILS
+        ========================= */
+
+        .product-details {
+            padding: 15px 0;
+        }
+
+        .eyebrow {
+            font-size: 11px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: #8a6d61;
+            margin-bottom: 14px;
+        }
+
+        .product-title {
+            font-family: Georgia, serif;
+            font-size: clamp(38px, 5vw, 58px);
+            font-weight: normal;
+            line-height: 1.05;
+            margin-bottom: 20px;
+        }
+
+        .product-meta {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 25px;
+        }
+
+        .meta-tag {
+            border: 1px solid #d5c4b9;
+            border-radius: 20px;
+            padding: 7px 13px;
+            font-size: 11px;
+            color: #6f574e;
+            background: #fffaf5;
+        }
+
+        .price {
+            font-family: Georgia, serif;
+            font-size: 30px;
+            margin-bottom: 25px;
+        }
+
+        .description {
+            color: #806c63;
+            font-size: 14px;
+            line-height: 1.7;
+            margin-bottom: 35px;
+        }
+
+
+        /* =========================
+           SHOPPING OPTIONS
+        ========================= */
+
+        .shopping-title {
+            font-family: Georgia, serif;
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+
+        .shopping-subtitle {
+            color: #8a756b;
+            font-size: 13px;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .shopping-options {
+            display: flex;
+            flex-direction: column;
+            gap: 13px;
+        }
+
+        .shop-card {
+            background: #fffaf5;
+            border: 1px solid #e6d8ce;
+            border-radius: 16px;
+            padding: 18px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .shop-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 22px rgba(70, 45, 35, 0.08);
+        }
+
+        .shop-info {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .platform-name {
+            font-family: Georgia, serif;
+            font-size: 20px;
+        }
+
+        .availability {
+            font-size: 11px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .available {
+            color: #587052;
+        }
+
+        .not-available {
+            color: #92716a;
+        }
+
+
+        /* =========================
+           SHOP BUTTON
+        ========================= */
+
+        .shop-btn {
+            text-decoration: none;
+            background: #3a2924;
+            color: white;
+            padding: 11px 18px;
+            border-radius: 10px;
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            white-space: nowrap;
+            transition: background 0.2s ease;
+        }
+
+        .shop-btn:hover {
+            background: #62473d;
+        }
+
+        .disabled-btn {
+            background: #ddd1c9;
+            color: #806c63;
+            cursor: default;
+            pointer-events: none;
+        }
+
+
+        /* =========================
+           OTHER SHOPPING OPTIONS
+        ========================= */
+
+        .other-shopping-heading {
+            margin-top: 18px;
+            padding-top: 18px;
+            border-top: 1px solid #dfd0c6;
+            font-family: Georgia, serif;
+            font-size: 19px;
+            color: #3a2924;
+        }
+
+        .other-shopping-subtitle {
+            color: #8a756b;
+            font-size: 12px;
+            line-height: 1.6;
+            margin-top: -3px;
+            margin-bottom: 2px;
+        }
+
+
+        /* =========================
+           NO LINKS
+        ========================= */
+
+        .no-links {
+            background: #fffaf5;
+            border: 1px solid #e6d8ce;
+            border-radius: 16px;
+            padding: 20px;
+            color: #806c63;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+
+        /* =========================
+           NOTE
+        ========================= */
+
+        .note {
+            margin-top: 25px;
+            padding-top: 20px;
+            border-top: 1px solid #dfd0c6;
+            color: #9a847a;
+            font-size: 11px;
+            line-height: 1.6;
+        }
+
+
+        /* =========================
+           RESPONSIVE
+        ========================= */
+
+        @media (max-width: 850px) {
+
+            .product-section {
+                grid-template-columns: 1fr;
+                gap: 35px;
+            }
+
+            .product-image-wrapper {
+                height: 500px;
+            }
+
+            .product-details {
+                padding: 0;
+            }
+        }
+
+
+        @media (max-width: 550px) {
+
+            .page {
+                width: 94%;
+                padding-top: 22px;
+            }
+
+            .top-bar {
+                margin-bottom: 30px;
+            }
+
+            .logo {
+                font-size: 24px;
+            }
+
+            .product-image-wrapper {
+                height: 400px;
+            }
+
+            .product-title {
+                font-size: 40px;
+            }
+
+            .shop-card {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .shop-btn {
+                width: 100%;
+                text-align: center;
+            }
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+<div class="page">
+
+
+    <!-- =========================
+         HEADER
+    ========================= -->
+
+    <div class="top-bar">
+
+        <div class="logo">
+            StyleSphere
+        </div>
+
+        <button
+            class="back-btn"
+            type="button"
+            onclick="window.history.back()"
+        >
+            ← BACK
+        </button>
+
+    </div>
+
+
+
+    <!-- =========================
+         PRODUCT
+    ========================= -->
+
+    <div class="product-section">
+
+
+        <!-- PRODUCT IMAGE -->
+
+        <div class="image-card">
+
+            <div class="product-image-wrapper">
+
+                {% if item.image %}
+
+                    <img
+                        src="{{ url_for('static', filename='images/' + item.image) }}"
+                        class="product-image"
+                        alt="{{ item.name }}"
+                        onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                    >
+
+                    <div
+                        class="image-placeholder"
+                        style="display:none;"
+                    >
+                        Product image unavailable
+                    </div>
+
+                {% else %}
+
+                    <div class="image-placeholder">
+                        Product image unavailable
+                    </div>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+
+
+        <!-- PRODUCT DETAILS -->
+
+        <div class="product-details">
+
+            <div class="eyebrow">
+                StyleSphere Selection
+            </div>
+
+
+            <h1 class="product-title">
+                {{ item.name }}
+            </h1>
+
+
+            <div class="product-meta">
+
+                {% if item.gender %}
+
+                    <span class="meta-tag">
+                        {{ item.gender }}
+                    </span>
+
+                {% endif %}
+
+
+                {% if item.item_type %}
+
+                    <span class="meta-tag">
+                        {{ item.item_type }}
+                    </span>
+
+                {% endif %}
+
+            </div>
+
+
+            {% if item.item_price %}
+
+                <div class="price">
+                    ₹{{ item.item_price }}
+                </div>
+
+            {% endif %}
+
+
+            <p class="description">
+                Explore this personalized StyleSphere selection
+                and choose your preferred shopping platform below.
+            </p>
+
+
+
+            <!-- =========================
+                 SHOPPING OPTIONS
+            ========================= -->
+
+            <h2 class="shopping-title">
+                Where would you like to shop?
+            </h2>
+
+            <p class="shopping-subtitle">
+                Choose a shopping platform to view this product.
+            </p>
+
+
+            <div class="shopping-options">
+
+
+                {% if links %}
+
+
+                    <!-- =========================
+                         FIND MAIN PLATFORMS
+                    ========================= -->
+
+                    {% set amazon = namespace(link=None) %}
+                    {% set flipkart = namespace(link=None) %}
+                    {% set other_platforms = namespace(has=False) %}
+
+
+                    {% for link in links %}
+
+                        {% if link.platform|lower == "amazon" %}
+
+                            {% set amazon.link = link %}
+
+                        {% elif link.platform|lower == "flipkart" %}
+
+                            {% set flipkart.link = link %}
+
+                        {% else %}
+
+                            {% set other_platforms.has = True %}
+
+                        {% endif %}
+
+                    {% endfor %}
+
+
+
+                    <!-- =========================
+                         AMAZON
+                    ========================= -->
+
+                    <div class="shop-card">
+
+                        <div class="shop-info">
+
+                            <div class="platform-name">
+                                Amazon
+                            </div>
+
+
+                            {% if amazon.link
+                                  and amazon.link.availability|lower == "available"
+                                  and amazon.link.shopping_url %}
+
+                                <div class="availability available">
+                                    ● Available
+                                </div>
+
+                            {% else %}
+
+                                <div class="availability not-available">
+                                    ● Not Available
+                                </div>
+
+                            {% endif %}
+
+                        </div>
+
+
+                        {% if amazon.link
+                              and amazon.link.availability|lower == "available"
+                              and amazon.link.shopping_url %}
+
+                            <a
+                                href="{{ amazon.link.shopping_url }}"
+                                class="shop-btn"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                            >
+                                SHOP ON AMAZON
+                            </a>
+
+                        {% else %}
+
+                            <span class="shop-btn disabled-btn">
+                                NOT AVAILABLE
+                            </span>
+
+                        {% endif %}
+
+                    </div>
+
+
+
+                    <!-- =========================
+                         FLIPKART
+                    ========================= -->
+
+                    <div class="shop-card">
+
+                        <div class="shop-info">
+
+                            <div class="platform-name">
+                                Flipkart
+                            </div>
+
+
+                            {% if flipkart.link
+                                  and flipkart.link.availability|lower == "available"
+                                  and flipkart.link.shopping_url %}
+
+                                <div class="availability available">
+                                    ● Available
+                                </div>
+
+                            {% else %}
+
+                                <div class="availability not-available">
+                                    ● Not Available
+                                </div>
+
+                            {% endif %}
+
+                        </div>
+
+
+                        {% if flipkart.link
+                              and flipkart.link.availability|lower == "available"
+                              and flipkart.link.shopping_url %}
+
+                            <a
+                                href="{{ flipkart.link.shopping_url }}"
+                                class="shop-btn"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                            >
+                                SHOP ON FLIPKART
+                            </a>
+
+                        {% else %}
+
+                            <span class="shop-btn disabled-btn">
+                                NOT AVAILABLE
+                            </span>
+
+                        {% endif %}
+
+                    </div>
+
+
+
+                    <!-- =========================
+                         OTHER PLATFORMS
+                    ========================= -->
+
+                    {% if other_platforms.has %}
+
+                        <div class="other-shopping-heading">
+                            Other Shopping Options
+                        </div>
+
+                        <div class="other-shopping-subtitle">
+                            Alternative platforms available for this product
+                        </div>
+
+
+                        {% for link in links %}
+
+                            {% if link.platform|lower != "amazon"
+                                  and link.platform|lower != "flipkart" %}
+
+
+                                <div class="shop-card">
+
+                                    <div class="shop-info">
+
+                                        <div class="platform-name">
+                                            {{ link.platform }}
+                                        </div>
+
+
+                                        {% if link.availability|lower == "available"
+                                              and link.shopping_url %}
+
+                                            <div class="availability available">
+                                                ● Available
+                                            </div>
+
+                                        {% else %}
+
+                                            <div class="availability not-available">
+                                                ● Not Available
+                                            </div>
+
+                                        {% endif %}
+
+                                    </div>
+
+
+                                    {% if link.availability|lower == "available"
+                                          and link.shopping_url %}
+
+                                        <a
+                                            href="{{ link.shopping_url }}"
+                                            class="shop-btn"
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                        >
+                                            SHOP ON {{ link.platform|upper }}
+                                        </a>
+
+                                    {% else %}
+
+                                        <span class="shop-btn disabled-btn">
+                                            NOT AVAILABLE
+                                        </span>
+
+                                    {% endif %}
+
+                                </div>
+
+
+                            {% endif %}
+
+                        {% endfor %}
+
+                    {% endif %}
+
+
+
+                {% else %}
+
+
+                    <!-- =========================
+                         NO LINKS AT ALL
+                    ========================= -->
+
+                    <div class="no-links">
+
+                        Amazon and Flipkart are currently not
+                        available for this product, and no other
+                        shopping platform is currently listed.
+
+                    </div>
+
+
+                {% endif %}
+
+            </div>
+
+
+
+            <!-- =========================
+                 AVAILABILITY NOTE
+            ========================= -->
+
+            <div class="note">
+
+                Shopping availability and prices may change on
+                the external shopping platform.
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+
+</html>

@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Trending & New Arrivals | StyleSphere</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f7f0e8;
+            color: #3a2924;
+        }
+
+        .page {
+            min-height: 100vh;
+            padding: 35px 45px;
+        }
+
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 35px;
+        }
+
+        .logo {
+            font-family: Georgia, serif;
+            font-size: 28px;
+            letter-spacing: 1px;
+        }
+
+        .back-link {
+            text-decoration: none;
+            color: #6b5045;
+            font-size: 12px;
+            letter-spacing: 1px;
+        }
+
+        .back-link:hover {
+            color: #3a2924;
+        }
+
+        .heading {
+            margin-bottom: 28px;
+        }
+
+        .heading .label {
+            font-size: 11px;
+            letter-spacing: 2px;
+            color: #92776b;
+            margin-bottom: 8px;
+        }
+
+        .heading h1 {
+            font-family: Georgia, serif;
+            font-size: 34px;
+            font-weight: normal;
+        }
+
+        .heading p {
+            margin-top: 8px;
+            color: #806c63;
+            font-size: 13px;
+        }
+
+        .section {
+            margin-top: 35px;
+        }
+
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+        .section-title h2 {
+            font-family: Georgia, serif;
+            font-size: 24px;
+            font-weight: normal;
+        }
+
+        .section-title span {
+            font-size: 11px;
+            letter-spacing: 1px;
+            color: #92776b;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .product-card {
+            background: #fffaf5;
+            border: 1px solid #e5d8ce;
+            border-radius: 14px;
+            overflow: hidden;
+            transition: 0.2s ease;
+        }
+
+        .product-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(70, 45, 35, 0.08);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 260px;
+            background: #eee4db;
+            overflow: hidden;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .no-image {
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #9b887e;
+            font-size: 12px;
+        }
+
+        .product-info {
+            padding: 18px;
+        }
+
+        .product-name {
+            font-family: Georgia, serif;
+            font-size: 18px;
+            margin-bottom: 7px;
+        }
+
+        .product-meta {
+            font-size: 12px;
+            color: #806c63;
+            line-height: 1.7;
+            margin-bottom: 14px;
+        }
+
+        .product-price {
+            font-size: 14px;
+            font-weight: bold;
+            margin-bottom: 16px;
+        }
+
+        .controls {
+            border-top: 1px solid #eaded5;
+            padding-top: 14px;
+        }
+
+        .control-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .control-row label {
+            font-size: 12px;
+            color: #5f4a42;
+        }
+
+        .switch {
+            position: relative;
+            width: 42px;
+            height: 22px;
+        }
+
+        .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            inset: 0;
+            background: #d8c9bf;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .slider:before {
+            content: "";
+            position: absolute;
+            width: 16px;
+            height: 16px;
+            left: 3px;
+            top: 3px;
+            background: white;
+            border-radius: 50%;
+            transition: 0.2s;
+        }
+
+        input:checked + .slider {
+            background: #6b4b40;
+        }
+
+        input:checked + .slider:before {
+            transform: translateX(20px);
+        }
+
+        .save-button {
+            width: 100%;
+            border: none;
+            background: #3a2924;
+            color: white;
+            padding: 11px;
+            border-radius: 9px;
+            margin-top: 8px;
+            cursor: pointer;
+            font-size: 11px;
+            letter-spacing: 1px;
+        }
+
+        .save-button:hover {
+            background: #60463c;
+        }
+
+        .empty {
+            background: #fffaf5;
+            border: 1px solid #e5d8ce;
+            border-radius: 12px;
+            padding: 25px;
+            color: #806c63;
+            font-size: 13px;
+        }
+
+        @media (max-width: 1000px) {
+            .product-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 650px) {
+            .page {
+                padding: 25px 18px;
+            }
+
+            .product-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="page">
+
+    <div class="top-bar">
+        <div class="logo">StyleSphere</div>
+
+        <a href="/admin-dashboard" class="back-link">
+            ← BACK TO DASHBOARD
+        </a>
+    </div>
+
+    <div class="heading">
+        <div class="label">ADMIN MANAGEMENT</div>
+
+        <h1>Trending & New Arrivals</h1>
+
+        <p>
+            Manage which products appear in the trending and new arrival collections.
+        </p>
+    </div>
+
+
+    <!-- TRENDING -->
+
+    <div class="section">
+
+        <div class="section-title">
+            <h2>🔥 Trending Products</h2>
+            <span>MARK PRODUCTS AS TRENDING</span>
+        </div>
+
+        <div class="product-grid">
+
+            {% for product in products %}
+
+            <div class="product-card">
+
+                <div class="product-image">
+
+                    {% if product.Image %}
+
+                    <img
+                        src="{{ url_for('static', filename='images/' + product.Image) }}"
+                        alt="{{ product.Name }}"
+                    >
+
+                    {% else %}
+
+                    <div class="no-image">
+                        No Image
+                    </div>
+
+                    {% endif %}
+
+                </div>
+
+                <div class="product-info">
+
+                    <div class="product-name">
+                        {{ product.Name }}
+                    </div>
+
+                    <div class="product-meta">
+                        {{ product.Category or "Product" }}
+                        {% if product.Style %}
+                            · {{ product.Style }}
+                        {% endif %}
+                        <br>
+
+                        {% if product.Occasion %}
+                            {{ product.Occasion }}
+                        {% endif %}
+
+                        {% if product.Rating %}
+                            <br>★ {{ product.Rating }}
+                        {% endif %}
+                    </div>
+
+                    <div class="product-price">
+                        {% if product.Price %}
+                            ₹{{ product.Price }}
+                        {% else %}
+                            Price unavailable
+                        {% endif %}
+                    </div>
+
+                    <div class="controls">
+
+                        <form
+                            method="POST"
+                            action="/admin-trending/update/{{ product.Product_ID }}"
+                        >
+
+                            <input
+                                type="hidden"
+                                name="new_arrival"
+                                value="{% if product.NewArrival %}1{% else %}0{% endif %}"
+                            >
+
+                            <div class="control-row">
+
+                                <label>Trending</label>
+
+                                <label class="switch">
+
+                                    <input
+                                        type="checkbox"
+                                        name="trending"
+                                        value="1"
+                                        {% if product.Trending %}checked{% endif %}
+                                    >
+
+                                    <span class="slider"></span>
+
+                                </label>
+
+                            </div>
+
+                            <div class="control-row">
+
+                                <label>New Arrival</label>
+
+                                <label class="switch">
+
+                                    <input
+                                        type="checkbox"
+                                        name="new_arrival_toggle"
+                                        value="1"
+                                        {% if product.NewArrival %}checked{% endif %}
+                                        onchange="this.form.new_arrival.value = this.checked ? '1' : '0'"
+                                    >
+
+                                    <span class="slider"></span>
+
+                                </label>
+
+                            </div>
+
+                            <button type="submit" class="save-button">
+                                SAVE CHANGES
+                            </button>
+
+                        </form>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>
